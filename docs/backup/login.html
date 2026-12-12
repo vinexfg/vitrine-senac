@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080c">
+  <title>Acesso restrito — Backup Restore Checker</title>
+  <link rel="stylesheet" href="login.css?v=3">
+<link rel="stylesheet" href="../retorno.css">
+</head>
+<body>
+  <main class="scene">
+    <div class="scene__ambient" aria-hidden="true"></div>
+
+    <section class="card" aria-labelledby="login-title">
+      <header class="head">
+        <div class="head__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2"/></svg>
+        </div>
+        <h1 class="head__title" id="login-title">Acesso restrito</h1>
+        <p class="head__subtitle">Digite o código de 4 dígitos do operador do backup.</p>
+      </header>
+
+      <div class="stage" data-phase="idle">
+        <div class="morph">
+          <div class="morph__glass" aria-hidden="true"></div>
+          <div class="morph__reflection" aria-hidden="true"></div>
+
+          <div class="master" aria-hidden="true">
+            <div class="master__level">
+              <span class="wave wave--back"></span>
+              <span class="wave"></span>
+              <i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i><i class="bubble b4"></i>
+            </div>
+          </div>
+
+          <div class="slots" role="group" aria-label="Código de acesso de 4 dígitos">
+            <label class="slot">
+              <span class="slot__glass" aria-hidden="true"></span>
+              <span class="slot__water" aria-hidden="true"><span class="slot__level"><span class="wave wave--back"></span><span class="wave"></span><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></span></span>
+              <input class="slot__input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 1 de 4" data-slot="0">
+            </label>
+            <label class="slot">
+              <span class="slot__glass" aria-hidden="true"></span>
+              <span class="slot__water" aria-hidden="true"><span class="slot__level"><span class="wave wave--back"></span><span class="wave"></span><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></span></span>
+              <input class="slot__input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 2 de 4" data-slot="1">
+            </label>
+            <label class="slot">
+              <span class="slot__glass" aria-hidden="true"></span>
+              <span class="slot__water" aria-hidden="true"><span class="slot__level"><span class="wave wave--back"></span><span class="wave"></span><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></span></span>
+              <input class="slot__input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 3 de 4" data-slot="2">
+            </label>
+            <label class="slot">
+              <span class="slot__glass" aria-hidden="true"></span>
+              <span class="slot__water" aria-hidden="true"><span class="slot__level"><span class="wave wave--back"></span><span class="wave"></span><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></span></span>
+              <input class="slot__input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 4 de 4" data-slot="3">
+            </label>
+          </div>
+
+          <div class="success" aria-hidden="true">
+            <div class="success__icon">
+              <svg class="success__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <p class="success__label" role="status">Acesso liberado</p>
+          </div>
+        </div>
+
+        <p class="hint" role="alert" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js" defer></script>
+<a class="senac-retorno" href="../">Voltar à vitrine</a>
+</body>
+</html>

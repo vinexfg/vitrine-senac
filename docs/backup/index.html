@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f7">
+  <meta name="description" content="O Backup Restore Checker restaura um dump PostgreSQL em uma instância limpa e confere se os registros esperados voltaram.">
+  <title>Backup Restore Checker</title>
+
+
+
+
+
+
+  <link rel="stylesheet" href="dash.css?v=16">
+  <script src="sessao.js"></script>
+<link rel="stylesheet" href="../retorno.css">
+</head>
+<body>
+<div class="d2-viewport">
+  <div class="d2-container">
+    <!-- ── Barra lateral ─────────────────────────────── -->
+    <aside class="d2-sidebar">
+      <div class="d2-sidebar-top-logo active" title="Visão geral" data-view="geral">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+
+      <nav class="d2-sidebar-nav" aria-label="Navegação">
+        <button class="d2-sidebar-btn active" type="button" data-view="geral" title="Visão geral">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+        </button>
+        <button class="d2-sidebar-btn" type="button" data-view="execucoes" title="Execuções">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        </button>
+        <button class="d2-sidebar-btn" type="button" data-view="planos" title="Planos">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+        </button>
+        <button class="d2-sidebar-btn" type="button" data-view="evidencias" title="Evidências">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        </button>
+        <button class="d2-sidebar-btn" type="button" data-view="config" title="Configurações">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 7 3h.1A1.7 1.7 0 0 0 8 1.4V1a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 14 3a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19 7v.1a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+
+        <div class="d2-sidebar-divider"></div>
+
+        <button class="d2-sidebar-btn" type="button" data-sair title="Bloquear sessão">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2"/></svg>
+        </button>
+        <button class="d2-sidebar-btn" type="button" data-view="ajuda" title="Ajuda">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg>
+        </button>
+      </nav>
+
+      <div class="d2-sidebar-bottom">
+        <div class="d2-avatar-circle" title="Vinicius Almeida" data-toast="Sessão local · 127.0.0.1">
+          <span style="display:grid;place-items:center;width:100%;height:100%;font-size:11px;font-weight:800;color:#121316">VC</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Área principal ────────────────────────────── -->
+    <main class="d2-main">
+      <header class="d2-header">
+        <div class="d2-header-left">
+          <div class="d2-leaf-badge" title="PostgreSQL 16">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121316" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+          </div>
+
+          <div class="d2-header-nav-pills" role="tablist" aria-label="Seções">
+            <button class="d2-nav-item active" type="button" data-view="geral">Visão geral</button>
+            <button class="d2-nav-item" type="button" data-view="execucoes">Execuções</button>
+            <button class="d2-nav-item" type="button" data-view="planos">Planos</button>
+            <button class="d2-nav-item" type="button" data-view="evidencias">Evidências</button>
+          </div>
+        </div>
+
+        <div class="d2-header-right">
+          <button class="d2-icon-circle-btn" type="button" id="brc-abrir-busca" title="Buscar execuções" aria-label="Buscar execuções">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+          </button>
+          <button class="d2-icon-circle-btn" type="button" id="brc-alertas" aria-label="Alertas" aria-haspopup="dialog" aria-controls="brc-alertas-dialogo" title="Alertas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5 2 6H4c.5-1 2-2 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+            <span class="d2-badge-count" aria-hidden="true" hidden></span>
+          </button>
+          <button class="d2-icon-circle-btn" type="button" data-toast="Backup local · 127.0.0.1" title="Informação">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
+
+          <div class="d2-theme-toggle-pill" id="temaToggle" title="Claro ou escuro">
+            <span class="d2-theme-icon active" id="iconeSol">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+            </span>
+            <span class="d2-theme-icon" id="iconeLua">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <dialog id="brc-alertas-dialogo" class="brc-alertas-dialogo" aria-labelledby="brc-alertas-titulo">
+        <header>
+          <h2 id="brc-alertas-titulo">Alertas de divergência</h2>
+          <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+        </header>
+        <p id="brc-alertas-resumo" role="status">Consultando o histórico…</p>
+        <ul id="brc-alertas-lista"></ul>
+      </dialog>
+
+      <!-- ══ VISÃO GERAL ══════════════════════════════ -->
+      <div class="brc-view" id="view-geral">
+        <section class="d2-row-top">
+          <div class="d2-card-feature">
+            <div class="d2-feature-header">
+              <h3 class="d2-feature-title">Restauração <span>real</span></h3>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <div class="d2-pill-badge" data-toast="Dump restaurado em 4,1 s" data-contar="4,1" data-sufixo=" s">4,1 s</div>
+          </div>
+
+          <div class="d2-card-feature">
+            <div class="d2-feature-header">
+              <h3 class="d2-feature-title">Registros <span>conferidos</span></h3>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            </div>
+            <div class="d2-pill-badge" data-toast="3 de 3 registros voltaram">3 de 3</div>
+          </div>
+
+          <div class="d2-card-feature">
+            <div class="d2-feature-header">
+              <h3 class="d2-feature-title">Backup <span>do mês</span></h3>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#717680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 18h14"/></svg>
+            </div>
+            <div class="d2-pill-badge" data-toast="Backups de dezembro">Dezembro</div>
+          </div>
+
+          <div class="d2-card-banner">
+            <div class="d2-banner-header">
+              <h3 class="d2-banner-title">Última execução <span>aprovada</span></h3>
+              <div class="d2-banner-clock">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              </div>
+            </div>
+            <div class="d2-banner-bottom">
+              <button class="d2-banner-btn" type="button" data-view="execucoes">Ver evidências</button>
+              <div class="d2-soundwave-bars" aria-hidden="true">
+                <div class="d2-wave-bar" style="height:4px"></div>
+                <div class="d2-wave-bar" style="height:7px"></div>
+                <div class="d2-wave-bar" style="height:10px"></div>
+                <div class="d2-wave-bar" style="height:5px"></div>
+                <div class="d2-wave-bar" style="height:12px"></div>
+                <div class="d2-wave-bar" style="height:8px"></div>
+                <div class="d2-wave-bar" style="height:16px"></div>
+                <div class="d2-wave-bar" style="height:11px"></div>
+                <div class="d2-wave-bar" style="height:20px"></div>
+                <div class="d2-wave-bar" style="height:14px"></div>
+                <div class="d2-wave-bar" style="height:25px"></div>
+                <div class="d2-wave-bar" style="height:18px"></div>
+                <div class="d2-wave-bar" style="height:22px"></div>
+                <div class="d2-wave-bar" style="height:27px"></div>
+                <div class="d2-wave-bar" style="height:16px"></div>
+                <div class="d2-wave-bar" style="height:21px"></div>
+                <div class="d2-wave-bar" style="height:24px"></div>
+                <div class="d2-wave-bar" style="height:28px"></div>
+                <div class="d2-wave-bar" style="height:19px"></div>
+                <div class="d2-wave-bar" style="height:23px"></div>
+                <div class="d2-wave-bar" style="height:27px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="d2-row-middle">
+          <div class="d2-card-stock">
+            <div class="d2-stock-header">
+              <div>
+                <p class="d2-stock-label">Último resultado</p>
+                <h2 class="d2-stock-price">3 de 3</h2>
+              </div>
+              <div class="d2-stock-flag-pill" data-toast="Origem: local">
+                <span class="d2-flag-icon">local</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+
+            <div class="d2-stock-stats-grid">
+              <div class="d2-stat-col">
+                <div class="d2-stat-item"><span class="d2-stat-key">Preparo</span><span class="d2-stat-val" data-contar="0,9">0,9</span></div>
+                <div class="d2-stat-item"><span class="d2-stat-key">Backup</span><span class="d2-stat-val" data-contar="1,2">1,2</span></div>
+                <div class="d2-stat-item"><span class="d2-stat-key">Restaura</span><span class="d2-stat-val" data-contar="4,1">4,1</span></div>
+              </div>
+              <div class="d2-stat-divider-v"></div>
+              <div class="d2-stat-col">
+                <div class="d2-stat-item"><span class="d2-stat-key">Confere</span><span class="d2-stat-val" data-contar="0,4">0,4</span></div>
+                <div class="d2-stat-item"><span class="d2-stat-key">Limpeza</span><span class="d2-stat-val" data-contar="0,2">0,2</span></div>
+                <div class="d2-stat-item"><span class="d2-stat-key">Total</span><span class="d2-stat-val" data-contar="6,8" data-sufixo="s">6,8s</span></div>
+              </div>
+            </div>
+
+            <div class="d2-stock-actions">
+              <button class="d2-btn-buy" type="button" data-view="execucoes">Detalhes</button>
+              <button class="d2-btn-sell" type="button" id="btnReexecutar" data-verificacao="reexecutar" disabled>Reexecutar</button>
+            </div>
+          </div>
+
+          <div class="d2-card-chart">
+            <div class="d2-chart-header">
+              <h3 class="d2-chart-title">Execuções por dia</h3>
+              <p class="d2-chart-subtitle">Verificações concluídas no período</p>
+            </div>
+
+            <div class="d2-chart-body">
+              <div class="d2-chart-y-axis">
+                <span>30</span>
+                <span>20</span>
+                <span>10</span>
+                <span>0</span>
+              </div>
+
+              <div class="d2-chart-svg-area">
+                <svg width="100%" height="100%" viewBox="0 0 340 120" preserveAspectRatio="none" role="img" aria-label="Execuções por dia">
+                  <defs>
+                    <linearGradient id="sundayGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.45"></stop>
+                      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.05"></stop>
+                    </linearGradient>
+                    <pattern id="dotGrid" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="0.8" fill="#e5e7eb"></circle>
+                    </pattern>
+                  </defs>
+
+                  <rect x="0" y="10" width="340" height="95" fill="url(#dotGrid)"></rect>
+                  <rect id="colunaDia" x="202" y="22" width="28" height="88" fill="url(#sundayGlow)" rx="3"></rect>
+                  <rect id="linhaDia" x="216" y="22" width="1.4" height="88" fill="#fb7185" rx="1"></rect>
+
+                  <path id="linhaGrafico" d="M 0,92 L 20,88 L 45,88 L 55,78 L 90,78 L 100,55 L 140,55 L 150,62 L 195,62 L 202,22 L 230,22 L 238,72 L 290,72 L 300,75 L 340,75" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-linejoin="round"></path>
+
+                  <circle id="pontoDia" cx="220" cy="22" r="4" fill="#121316" stroke="#ffffff" stroke-width="2"></circle>
+                </svg>
+
+                <div id="valorDia" style="position:absolute;left:64%;top:12%;background:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,0.1);border:1px solid #f0f2f5;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:800;color:#121316;pointer-events:none">4</div>
+              </div>
+            </div>
+
+            <div class="d2-chart-days-row">
+              <span class="d2-day-label" data-dia="qua">qua</span>
+              <span class="d2-day-label" data-dia="qui">qui</span>
+              <span class="d2-day-label" data-dia="sex">sex</span>
+              <span class="d2-day-label" data-dia="sab">sáb</span>
+              <span class="d2-day-label active" data-dia="dom">dom</span>
+              <span class="d2-day-label" data-dia="seg">seg</span>
+              <span class="d2-day-label" data-dia="ter">ter</span>
+            </div>
+          </div>
+
+          <div class="d2-metrics-2x2">
+            <div class="d2-metric-tile">
+              <div class="d2-metric-top">
+                <p class="d2-metric-label">Taxa de sucesso</p>
+                <div class="d2-badge-row">
+                  <span class="d2-metric-badge d2-badge-magenta">+2,4%</span>
+                  <span class="d2-badge-subtext">7 dias</span>
+                </div>
+              </div>
+              <h4 class="d2-metric-value" id="brc-taxa-sucesso" data-contar="98,6" data-sufixo="%">98,6%</h4>
+            </div>
+
+            <div class="d2-metric-tile">
+              <div class="d2-metric-top">
+                <p class="d2-metric-label">Divergências</p>
+                <div class="d2-badge-row">
+                  <span class="d2-metric-badge d2-badge-orange-red">1 aberta</span>
+                  <span class="d2-badge-subtext">12 dez</span>
+                </div>
+              </div>
+              <h4 class="d2-metric-value" id="brc-taxa-divergencias" data-contar="0,8" data-sufixo="%">0,8%</h4>
+            </div>
+
+            <div class="d2-metric-tile brc-modo">
+              <div class="brc-modo-cabecalho">
+                <p class="d2-metric-label">Modo de verificação</p>
+                <button class="brc-modo-switch" id="brc-modo" type="button" role="switch" aria-checked="false"
+                  aria-label="Verificação automática" aria-describedby="brc-modo-detalhe" disabled>
+                  <span class="brc-modo-trilho" aria-hidden="true"></span>
+                  <span id="brc-modo-valor" aria-hidden="true">Carregando…</span>
+                </button>
+              </div>
+              <p id="brc-modo-detalhe" role="status">Consultando o agendamento…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="d2-row-bottom">
+          <div class="d2-card-transactions">
+            <div class="d2-tx-header">
+              <h3 class="d2-tx-title">Execuções recentes</h3>
+              <div class="d2-tx-controls">
+                <button class="d2-filter-pill" type="button" data-toast="Período: esta semana">
+                  <span>Esta semana</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <button class="d2-filter-pill" type="button" data-toast="Filtros de execução">
+                  <span>Filtrar</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <table class="d2-tx-table">
+              <thead>
+                <tr>
+                  <th style="width:28px"></th>
+                  <th>Atividade</th>
+                  <th>Tempo</th>
+                  <th>Data</th>
+                  <th>Nota</th>
+                  <th style="text-align:right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaExecucoes">
+                <tr>
+                  <td><div class="d2-checkbox checked" data-check><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></div></td>
+                  <td><div class="d2-activity-cell"><span class="d2-activity-icon apple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#0071e3"/><ellipse cx="12" cy="9" rx="6" ry="2.5" fill="#ffffff"/><path d="M6 9v6c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V9" stroke="#ffffff" stroke-width="1.8"/></svg></span><span>Saldo correto</span></div></td>
+                  <td style="font-weight:700">6,8 s</td>
+                  <td><span style="font-weight:700">12 dez</span><span class="d2-date-subtext">09:40</span></td>
+                  <td style="color:#8c919d">Estoque fictício · 3 de 3</td>
+                  <td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d2-checkbox" data-check></div></td>
+                  <td><div class="d2-activity-cell"><span class="d2-activity-icon concert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#f43f5e"/><path d="M12 4v11" stroke="#ffffff" stroke-width="2"/><path d="M8 15h8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg></span><span>Backup completo</span></div></td>
+                  <td style="font-weight:700">3,8 s</td>
+                  <td><span style="font-weight:700">12 dez</span><span class="d2-date-subtext">07:10</span></td>
+                  <td style="color:#8c919d">Clientes · 12 de 12</td>
+                  <td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d2-checkbox" data-check></div></td>
+                  <td><div class="d2-activity-cell"><span class="d2-activity-icon grocery"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#22c55e"/><path d="m6 12 4 4 8-8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Saldo divergente</span></div></td>
+                  <td style="font-weight:700">6,5 s</td>
+                  <td><span style="font-weight:700">11 dez</span><span class="d2-date-subtext">18:22</span></td>
+                  <td style="color:#8c919d">Saldo 9, esperado 12</td>
+                  <td style="text-align:right"><span class="d2-status-tag failed">Falha</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d2-checkbox" data-check></div></td>
+                  <td><div class="d2-activity-cell"><span class="d2-activity-icon software"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="1" width="7" height="7" rx="1.5" fill="#f25022"/><rect x="10" y="1" width="7" height="7" rx="1.5" fill="#7fba00"/><rect x="1" y="10" width="7" height="7" rx="1.5" fill="#00a4ef"/><rect x="10" y="10" width="7" height="7" rx="1.5" fill="#ffb900"/></svg></span><span>Backup parcial</span></div></td>
+                  <td style="font-weight:700">2,9 s</td>
+                  <td><span style="font-weight:700">11 dez</span><span class="d2-date-subtext">12:05</span></td>
+                  <td style="color:#8c919d">Notas · 2 de 3</td>
+                  <td style="text-align:right"><span class="d2-status-tag pending">Parcial</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d2-col-wallet">
+            <div class="d2-card-balance">
+              <svg class="d2-balance-watermark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path d="M50 0 C50 25, 75 50, 100 50 C75 50, 50 75, 50 100 C50 75, 25 50, 0 50 C25 50, 50 25, 50 0 Z" stroke="#ffffff" stroke-width="4" fill="none"></path>
+                <circle cx="50" cy="50" r="15" stroke="#ffffff" stroke-width="3"></circle>
+              </svg>
+
+              <p class="d2-balance-label">Taxa de sucesso</p>
+              <h2 class="d2-balance-amount" data-contar="100" data-sufixo="%">100%</h2>
+
+              <div class="d2-balance-actions">
+                <button class="d2-balance-action-btn" type="button" data-verificacao="executar" disabled>
+                  <div class="d2-action-circle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 19 12 5 19.5z"/></svg>
+                  </div>
+                  <span class="d2-action-label">Executar</span>
+                </button>
+                <div class="d2-balance-action-btn" data-toast="Agendado para 22:00">
+                  <div class="d2-action-circle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+                  </div>
+                  <span class="d2-action-label">Agendar</span>
+                </div>
+                <div class="d2-balance-action-btn" data-toast="Relatório exportado">
+                  <div class="d2-action-circle highlight">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+                  </div>
+                  <span class="d2-action-label">Exportar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d2-card-invest-summary">
+              <p class="d2-invest-summary-text">Você guardou <strong data-contar="12" data-sufixo=" provas">12 provas</strong> em</p>
+              <p class="d2-invest-summary-sub">Últimos 30 dias</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══ EXECUÇÕES ════════════════════════════════ -->
+      <div class="d2-subview-wrapper brc-view" id="view-execucoes" hidden>
+        <div class="d2-subview-header">
+          <div class="d2-subview-title-wrap">
+            <h2 class="d2-subview-title">Execuções verificadas</h2>
+            <p class="d2-subview-subtitle">Cada linha mostra os tempos e o resultado da conferência</p>
+            <p class="d2-subview-subtitle" id="brc-execucao-status" role="status" hidden></p>
+          </div>
+          <button class="d2-subview-back-btn" type="button" data-view="geral">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>Voltar</span>
+          </button>
+        </div>
+
+        <div class="d2-subview-card">
+          <h3 class="d2-card-section-title">
+            <span>Histórico</span>
+            <input class="d2-filter-pill brc-busca-execucoes" type="search" id="brc-busca-execucoes" placeholder="Buscar execuções" aria-label="Buscar no histórico de execuções">
+          </h3>
+
+          <table class="d2-tx-table">
+            <thead>
+              <tr>
+                <th>Atividade</th>
+                <th>Tempo</th>
+                <th>Data</th>
+                <th>Nota</th>
+                <th style="text-align:right">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="d2-activity-cell"><span>Saldo correto</span></div></td><td style="font-weight:700">6,8 s</td><td><span style="font-weight:700">12 dez</span><span class="d2-date-subtext">09:40</span></td><td style="color:#8c919d">Estoque fictício · 3 de 3</td><td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td></tr>
+              <tr><td><div class="d2-activity-cell"><span>Backup completo</span></div></td><td style="font-weight:700">3,8 s</td><td><span style="font-weight:700">12 dez</span><span class="d2-date-subtext">07:10</span></td><td style="color:#8c919d">Clientes · 12 de 12</td><td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td></tr>
+              <tr><td><div class="d2-activity-cell"><span>Saldo divergente</span></div></td><td style="font-weight:700">6,5 s</td><td><span style="font-weight:700">11 dez</span><span class="d2-date-subtext">18:22</span></td><td style="color:#8c919d">Saldo 9, esperado 12</td><td style="text-align:right"><span class="d2-status-tag failed">Falha</span></td></tr>
+              <tr><td><div class="d2-activity-cell"><span>Backup parcial</span></div></td><td style="font-weight:700">2,9 s</td><td><span style="font-weight:700">11 dez</span><span class="d2-date-subtext">12:05</span></td><td style="color:#8c919d">Notas · 2 de 3</td><td style="text-align:right"><span class="d2-status-tag pending">Parcial</span></td></tr>
+              <tr><td><div class="d2-activity-cell"><span>Limpeza concluída</span></div></td><td style="font-weight:700">0,2 s</td><td><span style="font-weight:700">11 dez</span><span class="d2-date-subtext">11:50</span></td><td style="color:#8c919d">Instância temporária removida</td><td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td></tr>
+              <tr><td><div class="d2-activity-cell"><span>Backup completo</span></div></td><td style="font-weight:700">5,6 s</td><td><span style="font-weight:700">10 dez</span><span class="d2-date-subtext">22:00</span></td><td style="color:#8c919d">Financeiro · 5 de 9</td><td style="text-align:right"><span class="d2-status-tag success">Aprovado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ PLANOS ═══════════════════════════════════ -->
+      <div class="d2-subview-wrapper brc-view" id="view-planos" hidden>
+        <div class="d2-subview-header">
+          <div class="d2-subview-title-wrap">
+            <h2 class="d2-subview-title">Planos de verificação</h2>
+            <p class="d2-subview-subtitle">O que cada plano confere depois de restaurar o dump</p>
+          </div>
+        </div>
+
+        <div class="d2-subview-grid-3col">
+          <div class="d2-subview-card">
+            <span style="font-size:11px;color:#8c919d">Plano</span>
+            <h3 style="margin:4px 0 0;font-size:17px;font-weight:800">Estoque fictício</h3>
+            <p style="margin:2px 0 10px;font-size:11.5px;color:#8c919d">Tabela de estoque · saldo do item</p>
+            <div class="d2-meta-list" style="background:transparent;padding:0">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Registros</span><strong style="color:inherit">3</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Saldo esperado</span><strong style="color:inherit">12</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Última execução</span><strong style="color:#16a34a">aprovado</strong></div>
+            </div>
+          </div>
+
+          <div class="d2-subview-card">
+            <span style="font-size:11px;color:#8c919d">Plano</span>
+            <h3 style="margin:4px 0 0;font-size:17px;font-weight:800">Clientes</h3>
+            <p style="margin:2px 0 10px;font-size:11.5px;color:#8c919d">Cadastro de clientes · presença</p>
+            <div class="d2-meta-list" style="background:transparent;padding:0">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Registros</span><strong style="color:inherit">12</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Saldo esperado</span><strong style="color:inherit">—</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Última execução</span><strong style="color:#16a34a">aprovado</strong></div>
+            </div>
+          </div>
+
+          <div class="d2-subview-card">
+            <span style="font-size:11px;color:#8c919d">Plano</span>
+            <h3 style="margin:4px 0 0;font-size:17px;font-weight:800">Pedidos</h3>
+            <p style="margin:2px 0 10px;font-size:11.5px;color:#8c919d">Pedidos · itens e total</p>
+            <div class="d2-meta-list" style="background:transparent;padding:0">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Registros</span><strong style="color:inherit">4</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Saldo esperado</span><strong style="color:inherit">9</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8c919d;padding:3px 0"><span>Última execução</span><strong style="color:#f59e0b">parcial</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d2-subview-card">
+          <h3 class="d2-card-section-title"><span>Critérios conferidos</span></h3>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>1</span></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Presença</h4><p class="d2-event-desc">O ID, o tipo e o item precisam existir depois da restauração</p></div>
+            <span class="d2-status-tag success">Ativo</span>
+          </div>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>2</span></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Saldo</h4><p class="d2-event-desc">O valor esperado é comparado com o valor restaurado</p></div>
+            <span class="d2-status-tag success">Ativo</span>
+          </div>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>3</span></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Tempos</h4><p class="d2-event-desc">Preparo, backup, restauração, conferência e limpeza</p></div>
+            <span class="d2-status-tag pending">Padrão</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EVIDÊNCIAS ═══════════════════════════════ -->
+      <div class="d2-subview-wrapper brc-view" id="view-evidencias" hidden>
+        <div class="d2-subview-header">
+          <div class="d2-subview-title-wrap">
+            <h2 class="d2-subview-title">Evidências</h2>
+            <p class="d2-subview-subtitle">Relatório de cada execução, pronto para baixar</p>
+          </div>
+          <button class="d2-subview-back-btn" type="button" data-toast="Relatório exportado em CSV">
+            <span>Exportar tudo</span>
+          </button>
+        </div>
+
+        <div class="d2-subview-card">
+          <h3 class="d2-card-section-title"><span>Relatórios salvos</span><span style="color:#8c919d;font-weight:600">12 arquivos</span></h3>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>DEZ</span><div style="font-size:14px;font-weight:800">12</div></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Estoque fictício · 3 de 3</h4><p class="d2-event-desc">6,8 s no total · zero divergências</p></div>
+            <button class="d2-filter-pill" type="button" data-toast="Evidência 12 dez baixada">Baixar</button>
+          </div>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>DEZ</span><div style="font-size:14px;font-weight:800">11</div></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Estoque fictício · saldo divergente</h4><p class="d2-event-desc">Saldo 9, esperado 12 · falha registrada</p></div>
+            <button class="d2-filter-pill" type="button" data-toast="Evidência 11 dez baixada">Baixar</button>
+          </div>
+          <div class="d2-event-item">
+            <div class="d2-event-date-box"><span>DEZ</span><div style="font-size:14px;font-weight:800">10</div></div>
+            <div class="d2-event-content"><h4 class="d2-event-title">Financeiro · 5 de 9</h4><p class="d2-event-desc">5,6 s no total · instância limpa removida</p></div>
+            <button class="d2-filter-pill" type="button" data-toast="Evidência 10 dez baixada">Baixar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CONFIGURAÇÕES ════════════════════════════ -->
+      <div class="d2-subview-wrapper brc-view" id="view-config" hidden>
+        <div class="d2-subview-header">
+          <div class="d2-subview-title-wrap">
+            <h2 class="d2-subview-title">Configurações</h2>
+            <p class="d2-subview-subtitle">Preferências da verificação automática</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="d2-subview-card">
+            <h3 class="d2-card-section-title"><span>Preferências</span></h3>
+            <div class="d2-form-group">
+              <div class="d2-form-row">
+                <div><p class="d2-form-label" style="margin:0">Verificação automática</p><span style="font-size:10px;color:#8c919d">Roda todo dia às 22:00</span></div>
+                <div class="d2-switch active" data-switch><div class="d2-switch-thumb"></div></div>
+              </div>
+              <div class="d2-form-row">
+                <div><p class="d2-form-label" style="margin:0">Apagar instância depois</p><span style="font-size:10px;color:#8c919d">Remove o banco temporário</span></div>
+                <div class="d2-switch active" data-switch><div class="d2-switch-thumb"></div></div>
+              </div>
+              <div class="d2-form-row">
+                <div><p class="d2-form-label" style="margin:0">Avisar por alerta</p><span style="font-size:10px;color:#8c919d">Mostra o aviso no sino</span></div>
+                <div class="d2-switch active" data-switch><div class="d2-switch-thumb"></div></div>
+              </div>
+              <div class="d2-form-row">
+                <div><p class="d2-form-label" style="margin:0">Guardar evidência</p><span style="font-size:10px;color:#8c919d">Salva o relatório de cada execução</span></div>
+                <div class="d2-switch" data-switch><div class="d2-switch-thumb"></div></div>
+              </div>
+            </div>
+            <button class="d2-action-btn-dark" type="button" data-toast="Preferências salvas">Salvar preferências</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AJUDA ════════════════════════════════════ -->
+      <div class="d2-subview-wrapper brc-view" id="view-ajuda" hidden>
+        <div class="d2-subview-header">
+          <div class="d2-subview-title-wrap">
+            <h2 class="d2-subview-title">Ajuda</h2>
+            <p class="d2-subview-subtitle">Como o verificador prova que o backup volta</p>
+          </div>
+        </div>
+
+        <div class="d2-subview-grid-3col">
+          <div class="d2-subview-card"><h3 style="margin:0 0 6px;font-size:14px;font-weight:800">1. Restaurar</h3><p style="font-size:11.5px;color:#8c919d;line-height:1.5">O dump vai para um PostgreSQL novo, em uma instância temporária e isolada.</p></div>
+          <div class="d2-subview-card"><h3 style="margin:0 0 6px;font-size:14px;font-weight:800">2. Conferir</h3><p style="font-size:11.5px;color:#8c919d;line-height:1.5">O plano diz quais registros e saldos precisam voltar. A divergência gera falha.</p></div>
+          <div class="d2-subview-card"><h3 style="margin:0 0 6px;font-size:14px;font-weight:800">3. Guardar</h3><p style="font-size:11.5px;color:#8c919d;line-height:1.5">Cada execução guarda as etapas, os tempos e os valores observados.</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script src="app.js?v=16" defer></script>
+<script src="../demo-api.js" data-panel="backup" defer></script>
+<script src="dados.js?v=4" defer></script>
+<a class="senac-retorno" href="../">Voltar à vitrine</a>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.senac-retorno {
+  position: fixed; right: 14px; bottom: 14px; z-index: 60;
+  padding: 8px 13px; border: 1px solid #638194; border-radius: 999px;
+  color: #fff; background: #172737; text-decoration: none;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  font: 600 13px/1.4 system-ui, sans-serif;
+}
+.senac-retorno:focus-visible { outline: 3px solid #96d8eb; outline-offset: 3px; }

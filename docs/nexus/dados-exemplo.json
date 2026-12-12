@@ -1,0 +1,1040 @@
+{
+  "dashboard": {
+    "productCount": 10,
+    "lowStockCount": 4,
+    "lowStockThreshold": 5,
+    "orderCount": 7,
+    "invoicedCents": 391400,
+    "currency": "BRL"
+  },
+  "products": [
+    {
+      "id": "512243eb-60d0-41a7-889c-c2122941106c",
+      "sku": "AMOR-TRAS-05",
+      "name": "Amortecedor Traseiro Hidráulico",
+      "priceCents": 28900,
+      "stock": 8
+    },
+    {
+      "id": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+      "sku": "BATER-60AH-06",
+      "name": "Bateria Automotiva 60Ah",
+      "priceCents": 42900,
+      "stock": 3
+    },
+    {
+      "id": "6edf4b9c-1666-4d38-bfb8-b0fa655b2927",
+      "sku": "CORR-DENT-03",
+      "name": "Correia Dentada Reforçada",
+      "priceCents": 8950,
+      "stock": 2
+    },
+    {
+      "id": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+      "sku": "DISC-VENT-09",
+      "name": "Disco de Freio Ventilado",
+      "priceCents": 23900,
+      "stock": 6
+    },
+    {
+      "id": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "sku": "FILT-AR-08",
+      "name": "Filtro de Ar do Motor",
+      "priceCents": 6790,
+      "stock": 15
+    },
+    {
+      "id": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "sku": "FILT-OLEO-01",
+      "name": "Filtro de Óleo Sintético",
+      "priceCents": 4500,
+      "stock": 24
+    },
+    {
+      "id": "2cff1ef1-dcbb-4e98-82fb-d9bb923dceb7",
+      "sku": "OLEO-5W30-07",
+      "name": "Óleo Lubrificante 5W30 Sintético 1L",
+      "priceCents": 5490,
+      "stock": 26
+    },
+    {
+      "id": "4818ab5d-daff-46a5-a226-f36180585fe6",
+      "sku": "PALH-LIMP-10",
+      "name": "Kit de Palhetas do Limpador",
+      "priceCents": 8990,
+      "stock": 0
+    },
+    {
+      "id": "faf6d8dd-47cf-4586-949b-edb0f21ffc49",
+      "sku": "PAST-FREIO-02",
+      "name": "Jogo de Pastilha de Freio Dianteira",
+      "priceCents": 14990,
+      "stock": 11
+    },
+    {
+      "id": "7c1e09a5-05bf-4970-bb21-707dd8c4a108",
+      "sku": "VELA-IRID-04",
+      "name": "Vela de Ignição Iridium",
+      "priceCents": 5200,
+      "stock": 2
+    }
+  ],
+  "customers": [
+    {
+      "id": "8f13c4ed-a6cd-4ea8-866a-d7040b527e07",
+      "name": "Auto Peças Horizonte",
+      "email": "autopecas.horizonte@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    },
+    {
+      "id": "137f4bc1-0f75-4b59-b240-bc0ede2cecaf",
+      "name": "Centro Automotivo Litoral",
+      "email": "centro.litoral@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    },
+    {
+      "id": "ec78efb2-a610-4f59-abaa-f32a6d486873",
+      "name": "Mecânica Precisão Diesel",
+      "email": "precisao.diesel@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    },
+    {
+      "id": "1c1f45be-3707-4010-959a-749e7649582b",
+      "name": "Oficina Central Ltda",
+      "email": "oficina.central@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    },
+    {
+      "id": "3de86397-da04-40ce-b823-529c922ee66d",
+      "name": "Retífica Serra Azul",
+      "email": "retifica.serra.azul@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    },
+    {
+      "id": "0145c551-d930-41d6-8a0d-70c404bd6b42",
+      "name": "Transportadora Vale Sul",
+      "email": "transportadora.valesul@demo.example.test",
+      "createdAt": "2026-12-12T19:29:57.837Z"
+    }
+  ],
+  "stock": [
+    {
+      "productId": "512243eb-60d0-41a7-889c-c2122941106c",
+      "sku": "AMOR-TRAS-05",
+      "stock": 8
+    },
+    {
+      "productId": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+      "sku": "BATER-60AH-06",
+      "stock": 3
+    },
+    {
+      "productId": "6edf4b9c-1666-4d38-bfb8-b0fa655b2927",
+      "sku": "CORR-DENT-03",
+      "stock": 2
+    },
+    {
+      "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+      "sku": "DISC-VENT-09",
+      "stock": 6
+    },
+    {
+      "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "sku": "FILT-AR-08",
+      "stock": 15
+    },
+    {
+      "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "sku": "FILT-OLEO-01",
+      "stock": 24
+    },
+    {
+      "productId": "2cff1ef1-dcbb-4e98-82fb-d9bb923dceb7",
+      "sku": "OLEO-5W30-07",
+      "stock": 26
+    },
+    {
+      "productId": "4818ab5d-daff-46a5-a226-f36180585fe6",
+      "sku": "PALH-LIMP-10",
+      "stock": 0
+    },
+    {
+      "productId": "faf6d8dd-47cf-4586-949b-edb0f21ffc49",
+      "sku": "PAST-FREIO-02",
+      "stock": 11
+    },
+    {
+      "productId": "7c1e09a5-05bf-4970-bb21-707dd8c4a108",
+      "sku": "VELA-IRID-04",
+      "stock": 2
+    }
+  ],
+  "movements": [
+    {
+      "id": "b41198f2-a502-41ba-8975-1fa91617a564",
+      "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "kind": "order",
+      "delta": -1,
+      "stockBefore": 16,
+      "stockAfter": 15,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "4cfae718-cdee-415f-b2d2-aab1b15e6322",
+      "occurredAt": "2026-12-12T19:29:57.843Z",
+      "requestId": "seed-demo-v2-pedido-07",
+      "sku": "FILT-AR-08",
+      "productName": "Filtro de Ar do Motor"
+    },
+    {
+      "id": "b138abca-d235-4cf7-bdc6-f89f376d7704",
+      "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+      "kind": "order",
+      "delta": -2,
+      "stockBefore": 8,
+      "stockAfter": 6,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "4cfae718-cdee-415f-b2d2-aab1b15e6322",
+      "occurredAt": "2026-12-12T19:29:57.843Z",
+      "requestId": "seed-demo-v2-pedido-07",
+      "sku": "DISC-VENT-09",
+      "productName": "Disco de Freio Ventilado"
+    },
+    {
+      "id": "0e51e226-a6df-465f-b483-76cd3bc43e95",
+      "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "kind": "order",
+      "delta": -2,
+      "stockBefore": 18,
+      "stockAfter": 16,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "occurredAt": "2026-12-12T19:29:57.843Z",
+      "requestId": "seed-demo-v2-pedido-06",
+      "sku": "FILT-AR-08",
+      "productName": "Filtro de Ar do Motor"
+    },
+    {
+      "id": "6a12755e-9543-4014-b555-0246d14eb5cc",
+      "productId": "4818ab5d-daff-46a5-a226-f36180585fe6",
+      "kind": "order",
+      "delta": -3,
+      "stockBefore": 3,
+      "stockAfter": 0,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "occurredAt": "2026-12-12T19:29:57.843Z",
+      "requestId": "seed-demo-v2-pedido-06",
+      "sku": "PALH-LIMP-10",
+      "productName": "Kit de Palhetas do Limpador"
+    },
+    {
+      "id": "b51ec595-8ecf-4283-83d0-1b5b7d7ef176",
+      "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "kind": "order",
+      "delta": -6,
+      "stockBefore": 24,
+      "stockAfter": 18,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-05",
+      "sku": "FILT-AR-08",
+      "productName": "Filtro de Ar do Motor"
+    },
+    {
+      "id": "abffa369-2abb-43b7-be86-05a811e0a0a8",
+      "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+      "kind": "order",
+      "delta": -4,
+      "stockBefore": 12,
+      "stockAfter": 8,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-05",
+      "sku": "DISC-VENT-09",
+      "productName": "Disco de Freio Ventilado"
+    },
+    {
+      "id": "f62eb1d4-db08-4c38-b02a-e5a77047bbf9",
+      "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "kind": "order",
+      "delta": -2,
+      "stockBefore": 26,
+      "stockAfter": 24,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "c0a6880c-18ad-45bf-ae01-2baabac78e46",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-04",
+      "sku": "FILT-OLEO-01",
+      "productName": "Filtro de Óleo Sintético"
+    },
+    {
+      "id": "a8c80d4d-52f6-420b-988b-4b5f311106d9",
+      "productId": "7c1e09a5-05bf-4970-bb21-707dd8c4a108",
+      "kind": "order",
+      "delta": -1,
+      "stockBefore": 3,
+      "stockAfter": 2,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "c0a6880c-18ad-45bf-ae01-2baabac78e46",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-04",
+      "sku": "VELA-IRID-04",
+      "productName": "Vela de Ignição Iridium"
+    },
+    {
+      "id": "5ce0aee9-b2a1-427a-8c73-dd585bba1d2b",
+      "productId": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+      "kind": "order",
+      "delta": -1,
+      "stockBefore": 4,
+      "stockAfter": 3,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-03",
+      "sku": "BATER-60AH-06",
+      "productName": "Bateria Automotiva 60Ah"
+    },
+    {
+      "id": "8f8d39a3-f247-46b6-b1f9-25d7db8c67d3",
+      "productId": "512243eb-60d0-41a7-889c-c2122941106c",
+      "kind": "order",
+      "delta": -2,
+      "stockBefore": 10,
+      "stockAfter": 8,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "occurredAt": "2026-12-12T19:29:57.842Z",
+      "requestId": "seed-demo-v2-pedido-03",
+      "sku": "AMOR-TRAS-05",
+      "productName": "Amortecedor Traseiro Hidráulico"
+    },
+    {
+      "id": "dbe69974-6317-4886-b519-9e12f2c9912a",
+      "productId": "6edf4b9c-1666-4d38-bfb8-b0fa655b2927",
+      "kind": "order",
+      "delta": -2,
+      "stockBefore": 4,
+      "stockAfter": 2,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "occurredAt": "2026-12-12T19:29:57.841Z",
+      "requestId": "seed-demo-v2-pedido-02",
+      "sku": "CORR-DENT-03",
+      "productName": "Correia Dentada Reforçada"
+    },
+    {
+      "id": "361430bd-b09a-4324-a371-036ac0d350dd",
+      "productId": "faf6d8dd-47cf-4586-949b-edb0f21ffc49",
+      "kind": "order",
+      "delta": -3,
+      "stockBefore": 14,
+      "stockAfter": 11,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "occurredAt": "2026-12-12T19:29:57.841Z",
+      "requestId": "seed-demo-v2-pedido-02",
+      "sku": "PAST-FREIO-02",
+      "productName": "Jogo de Pastilha de Freio Dianteira"
+    },
+    {
+      "id": "a870f257-6eaa-437f-9a25-37ea67b4c977",
+      "productId": "2cff1ef1-dcbb-4e98-82fb-d9bb923dceb7",
+      "kind": "order",
+      "delta": -6,
+      "stockBefore": 32,
+      "stockAfter": 26,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "occurredAt": "2026-12-12T19:29:57.841Z",
+      "requestId": "seed-demo-v2-pedido-01",
+      "sku": "OLEO-5W30-07",
+      "productName": "Óleo Lubrificante 5W30 Sintético 1L"
+    },
+    {
+      "id": "499eaae3-e55e-47fb-b2ba-91e23ccda0d9",
+      "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "kind": "order",
+      "delta": -4,
+      "stockBefore": 30,
+      "stockAfter": 26,
+      "reason": "Saída de estoque por pedido",
+      "orderId": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "occurredAt": "2026-12-12T19:29:57.841Z",
+      "requestId": "seed-demo-v2-pedido-01",
+      "sku": "FILT-OLEO-01",
+      "productName": "Filtro de Óleo Sintético"
+    },
+    {
+      "id": "124786e7-8bdd-4ebd-bb8b-066aea2ae4fa",
+      "productId": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+      "kind": "adjustment",
+      "delta": -2,
+      "stockBefore": 6,
+      "stockAfter": 4,
+      "reason": "Inventário inicial — Reserva técnica",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.840Z",
+      "requestId": "seed-demo-v2-inventario-bateria",
+      "sku": "BATER-60AH-06",
+      "productName": "Bateria Automotiva 60Ah"
+    },
+    {
+      "id": "9f991050-437f-4f17-abd4-3b1bda762408",
+      "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "kind": "entry",
+      "delta": 5,
+      "stockBefore": 25,
+      "stockAfter": 30,
+      "reason": "Entrada de fornecedor — Lote inicial",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.839Z",
+      "requestId": "seed-demo-v2-fornecedor-filtro",
+      "sku": "FILT-OLEO-01",
+      "productName": "Filtro de Óleo Sintético"
+    },
+    {
+      "id": "4dd53828-08cc-42a4-8ce0-443bb74abcd7",
+      "productId": "4818ab5d-daff-46a5-a226-f36180585fe6",
+      "kind": "entry",
+      "delta": 3,
+      "stockBefore": 0,
+      "stockAfter": 3,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.839Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "PALH-LIMP-10",
+      "productName": "Kit de Palhetas do Limpador"
+    },
+    {
+      "id": "a020a5df-f766-4fed-ad49-391ca7352489",
+      "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+      "kind": "entry",
+      "delta": 12,
+      "stockBefore": 0,
+      "stockAfter": 12,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.839Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "DISC-VENT-09",
+      "productName": "Disco de Freio Ventilado"
+    },
+    {
+      "id": "fc920d53-5cae-4157-8815-f4476a999550",
+      "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+      "kind": "entry",
+      "delta": 24,
+      "stockBefore": 0,
+      "stockAfter": 24,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.839Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "FILT-AR-08",
+      "productName": "Filtro de Ar do Motor"
+    },
+    {
+      "id": "5a89462e-0900-4505-9f58-991e6c4618c9",
+      "productId": "2cff1ef1-dcbb-4e98-82fb-d9bb923dceb7",
+      "kind": "entry",
+      "delta": 32,
+      "stockBefore": 0,
+      "stockAfter": 32,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "OLEO-5W30-07",
+      "productName": "Óleo Lubrificante 5W30 Sintético 1L"
+    },
+    {
+      "id": "50d7a1dd-ef98-49ba-8a1b-a5adad3357d9",
+      "productId": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+      "kind": "entry",
+      "delta": 6,
+      "stockBefore": 0,
+      "stockAfter": 6,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "BATER-60AH-06",
+      "productName": "Bateria Automotiva 60Ah"
+    },
+    {
+      "id": "03152870-2c27-4cfc-a2d2-b1bc85946504",
+      "productId": "512243eb-60d0-41a7-889c-c2122941106c",
+      "kind": "entry",
+      "delta": 10,
+      "stockBefore": 0,
+      "stockAfter": 10,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "AMOR-TRAS-05",
+      "productName": "Amortecedor Traseiro Hidráulico"
+    },
+    {
+      "id": "d219dd4a-ea3a-4bfd-9bc5-4fa4542da372",
+      "productId": "7c1e09a5-05bf-4970-bb21-707dd8c4a108",
+      "kind": "entry",
+      "delta": 3,
+      "stockBefore": 0,
+      "stockAfter": 3,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "VELA-IRID-04",
+      "productName": "Vela de Ignição Iridium"
+    },
+    {
+      "id": "174533c0-2138-44ef-a121-adb6655e5105",
+      "productId": "6edf4b9c-1666-4d38-bfb8-b0fa655b2927",
+      "kind": "entry",
+      "delta": 4,
+      "stockBefore": 0,
+      "stockAfter": 4,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "CORR-DENT-03",
+      "productName": "Correia Dentada Reforçada"
+    },
+    {
+      "id": "fa867e6b-8fa9-4d03-aedc-4f977ee93c5c",
+      "productId": "faf6d8dd-47cf-4586-949b-edb0f21ffc49",
+      "kind": "entry",
+      "delta": 14,
+      "stockBefore": 0,
+      "stockAfter": 14,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "PAST-FREIO-02",
+      "productName": "Jogo de Pastilha de Freio Dianteira"
+    },
+    {
+      "id": "02fade76-d5a2-4f45-8d43-0826cf37af18",
+      "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+      "kind": "entry",
+      "delta": 25,
+      "stockBefore": 0,
+      "stockAfter": 25,
+      "reason": "Saldo inicial no cadastro do produto",
+      "orderId": null,
+      "occurredAt": "2026-12-12T19:29:57.838Z",
+      "requestId": "seed-demo-v2-produtos",
+      "sku": "FILT-OLEO-01",
+      "productName": "Filtro de Óleo Sintético"
+    }
+  ],
+  "orders": [
+    {
+      "id": "4cfae718-cdee-415f-b2d2-aab1b15e6322",
+      "customerId": "1c1f45be-3707-4010-959a-749e7649582b",
+      "placedAt": "2026-12-12T19:29:57.843Z",
+      "totalCents": 54590,
+      "customerName": "Oficina Central Ltda",
+      "invoiceId": null,
+      "lineCount": 2
+    },
+    {
+      "id": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "customerId": "137f4bc1-0f75-4b59-b240-bc0ede2cecaf",
+      "placedAt": "2026-12-12T19:29:57.843Z",
+      "totalCents": 40550,
+      "customerName": "Centro Automotivo Litoral",
+      "invoiceId": "a75b781b-f49d-46fb-aa15-1c4ba3df3840",
+      "lineCount": 2
+    },
+    {
+      "id": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "customerId": "3de86397-da04-40ce-b823-529c922ee66d",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 136340,
+      "customerName": "Retífica Serra Azul",
+      "invoiceId": "0ead89a3-64e7-4b9e-9b9f-ac3ef3da08d4",
+      "lineCount": 2
+    },
+    {
+      "id": "c0a6880c-18ad-45bf-ae01-2baabac78e46",
+      "customerId": "ec78efb2-a610-4f59-abaa-f32a6d486873",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 14200,
+      "customerName": "Mecânica Precisão Diesel",
+      "invoiceId": null,
+      "lineCount": 2
+    },
+    {
+      "id": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "customerId": "0145c551-d930-41d6-8a0d-70c404bd6b42",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 100700,
+      "customerName": "Transportadora Vale Sul",
+      "invoiceId": "496b8ead-58ce-4352-bf4e-541a7a499f20",
+      "lineCount": 2
+    },
+    {
+      "id": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "customerId": "8f13c4ed-a6cd-4ea8-866a-d7040b527e07",
+      "placedAt": "2026-12-12T19:29:57.841Z",
+      "totalCents": 62870,
+      "customerName": "Auto Peças Horizonte",
+      "invoiceId": "e5ee1aa2-c8f4-439d-956a-2b67988bfdde",
+      "lineCount": 2
+    },
+    {
+      "id": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "customerId": "1c1f45be-3707-4010-959a-749e7649582b",
+      "placedAt": "2026-12-12T19:29:57.841Z",
+      "totalCents": 50940,
+      "customerName": "Oficina Central Ltda",
+      "invoiceId": "b2a131f1-5ec0-4317-9845-7cae76919f9c",
+      "lineCount": 2
+    }
+  ],
+  "invoices": [
+    {
+      "id": "a75b781b-f49d-46fb-aa15-1c4ba3df3840",
+      "orderId": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "issuedAt": "2026-12-12T19:29:57.843Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 40550,
+      "customerId": "137f4bc1-0f75-4b59-b240-bc0ede2cecaf",
+      "customerName": "Centro Automotivo Litoral"
+    },
+    {
+      "id": "0ead89a3-64e7-4b9e-9b9f-ac3ef3da08d4",
+      "orderId": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "issuedAt": "2026-12-12T19:29:57.843Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 136340,
+      "customerId": "3de86397-da04-40ce-b823-529c922ee66d",
+      "customerName": "Retífica Serra Azul"
+    },
+    {
+      "id": "496b8ead-58ce-4352-bf4e-541a7a499f20",
+      "orderId": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "issuedAt": "2026-12-12T19:29:57.842Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 100700,
+      "customerId": "0145c551-d930-41d6-8a0d-70c404bd6b42",
+      "customerName": "Transportadora Vale Sul"
+    },
+    {
+      "id": "e5ee1aa2-c8f4-439d-956a-2b67988bfdde",
+      "orderId": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "issuedAt": "2026-12-12T19:29:57.842Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 62870,
+      "customerId": "8f13c4ed-a6cd-4ea8-866a-d7040b527e07",
+      "customerName": "Auto Peças Horizonte"
+    },
+    {
+      "id": "b2a131f1-5ec0-4317-9845-7cae76919f9c",
+      "orderId": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "issuedAt": "2026-12-12T19:29:57.841Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 50940,
+      "customerId": "1c1f45be-3707-4010-959a-749e7649582b",
+      "customerName": "Oficina Central Ltda"
+    }
+  ],
+  "orderDetails": {
+    "4cfae718-cdee-415f-b2d2-aab1b15e6322": {
+      "id": "4cfae718-cdee-415f-b2d2-aab1b15e6322",
+      "customerId": "1c1f45be-3707-4010-959a-749e7649582b",
+      "placedAt": "2026-12-12T19:29:57.843Z",
+      "totalCents": 54590,
+      "lines": [
+        {
+          "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+          "quantity": 2,
+          "unitPriceCents": 23900,
+          "totalCents": 47800
+        },
+        {
+          "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+          "quantity": 1,
+          "unitPriceCents": 6790,
+          "totalCents": 6790
+        }
+      ]
+    },
+    "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6": {
+      "id": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "customerId": "137f4bc1-0f75-4b59-b240-bc0ede2cecaf",
+      "placedAt": "2026-12-12T19:29:57.843Z",
+      "totalCents": 40550,
+      "lines": [
+        {
+          "productId": "4818ab5d-daff-46a5-a226-f36180585fe6",
+          "quantity": 3,
+          "unitPriceCents": 8990,
+          "totalCents": 26970
+        },
+        {
+          "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+          "quantity": 2,
+          "unitPriceCents": 6790,
+          "totalCents": 13580
+        }
+      ]
+    },
+    "32437c48-078c-487e-9c87-2199089c5a0b": {
+      "id": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "customerId": "3de86397-da04-40ce-b823-529c922ee66d",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 136340,
+      "lines": [
+        {
+          "productId": "e7328b72-a904-4f2e-ba9f-906b1ff0fc4d",
+          "quantity": 4,
+          "unitPriceCents": 23900,
+          "totalCents": 95600
+        },
+        {
+          "productId": "ee345104-d8e2-45fc-9769-4ba233040930",
+          "quantity": 6,
+          "unitPriceCents": 6790,
+          "totalCents": 40740
+        }
+      ]
+    },
+    "c0a6880c-18ad-45bf-ae01-2baabac78e46": {
+      "id": "c0a6880c-18ad-45bf-ae01-2baabac78e46",
+      "customerId": "ec78efb2-a610-4f59-abaa-f32a6d486873",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 14200,
+      "lines": [
+        {
+          "productId": "7c1e09a5-05bf-4970-bb21-707dd8c4a108",
+          "quantity": 1,
+          "unitPriceCents": 5200,
+          "totalCents": 5200
+        },
+        {
+          "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+          "quantity": 2,
+          "unitPriceCents": 4500,
+          "totalCents": 9000
+        }
+      ]
+    },
+    "212450f7-d141-4053-aca7-7df380d19ce1": {
+      "id": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "customerId": "0145c551-d930-41d6-8a0d-70c404bd6b42",
+      "placedAt": "2026-12-12T19:29:57.842Z",
+      "totalCents": 100700,
+      "lines": [
+        {
+          "productId": "512243eb-60d0-41a7-889c-c2122941106c",
+          "quantity": 2,
+          "unitPriceCents": 28900,
+          "totalCents": 57800
+        },
+        {
+          "productId": "3f8cb8d2-cef5-4aa2-8a4d-90cbd14a3c06",
+          "quantity": 1,
+          "unitPriceCents": 42900,
+          "totalCents": 42900
+        }
+      ]
+    },
+    "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64": {
+      "id": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "customerId": "8f13c4ed-a6cd-4ea8-866a-d7040b527e07",
+      "placedAt": "2026-12-12T19:29:57.841Z",
+      "totalCents": 62870,
+      "lines": [
+        {
+          "productId": "faf6d8dd-47cf-4586-949b-edb0f21ffc49",
+          "quantity": 3,
+          "unitPriceCents": 14990,
+          "totalCents": 44970
+        },
+        {
+          "productId": "6edf4b9c-1666-4d38-bfb8-b0fa655b2927",
+          "quantity": 2,
+          "unitPriceCents": 8950,
+          "totalCents": 17900
+        }
+      ]
+    },
+    "d58a5abc-e637-4a95-a79b-def215d51bdf": {
+      "id": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "customerId": "1c1f45be-3707-4010-959a-749e7649582b",
+      "placedAt": "2026-12-12T19:29:57.841Z",
+      "totalCents": 50940,
+      "lines": [
+        {
+          "productId": "66e515e9-a5d7-490f-afc1-fae37d754d96",
+          "quantity": 4,
+          "unitPriceCents": 4500,
+          "totalCents": 18000
+        },
+        {
+          "productId": "2cff1ef1-dcbb-4e98-82fb-d9bb923dceb7",
+          "quantity": 6,
+          "unitPriceCents": 5490,
+          "totalCents": 32940
+        }
+      ]
+    }
+  },
+  "invoiceDetails": {
+    "a75b781b-f49d-46fb-aa15-1c4ba3df3840": {
+      "id": "a75b781b-f49d-46fb-aa15-1c4ba3df3840",
+      "orderId": "dd02fbed-fb02-4f56-8fbb-cc67b256dfc6",
+      "issuedAt": "2026-12-12T19:29:57.843Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 40550
+    },
+    "0ead89a3-64e7-4b9e-9b9f-ac3ef3da08d4": {
+      "id": "0ead89a3-64e7-4b9e-9b9f-ac3ef3da08d4",
+      "orderId": "32437c48-078c-487e-9c87-2199089c5a0b",
+      "issuedAt": "2026-12-12T19:29:57.843Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 136340
+    },
+    "496b8ead-58ce-4352-bf4e-541a7a499f20": {
+      "id": "496b8ead-58ce-4352-bf4e-541a7a499f20",
+      "orderId": "212450f7-d141-4053-aca7-7df380d19ce1",
+      "issuedAt": "2026-12-12T19:29:57.842Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 100700
+    },
+    "e5ee1aa2-c8f4-439d-956a-2b67988bfdde": {
+      "id": "e5ee1aa2-c8f4-439d-956a-2b67988bfdde",
+      "orderId": "d1872b97-5ad3-4ad3-ab5a-15c36c37cc64",
+      "issuedAt": "2026-12-12T19:29:57.842Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 62870
+    },
+    "b2a131f1-5ec0-4317-9845-7cae76919f9c": {
+      "id": "b2a131f1-5ec0-4317-9845-7cae76919f9c",
+      "orderId": "d58a5abc-e637-4a95-a79b-def215d51bdf",
+      "issuedAt": "2026-12-12T19:29:57.841Z",
+      "status": "issued",
+      "currency": "BRL",
+      "totalCents": 50940
+    }
+  },
+  "companyCards": {
+    "month": "2026-12",
+    "cards": [
+      {
+        "id": "demo-cartao-operacoes",
+        "name": "Operações",
+        "lastFour": "6782",
+        "monthlyLimitCents": 300000,
+        "usedCents": 89000
+      },
+      {
+        "id": "demo-cartao-suprimentos",
+        "name": "Suprimentos",
+        "lastFour": "4356",
+        "monthlyLimitCents": 250000,
+        "usedCents": 51000
+      }
+    ]
+  },
+  "financial": {
+    "week": {
+      "windows": [
+        {
+          "start": "2026-12-06",
+          "until": "2026-12-07",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-07",
+          "until": "2026-12-08",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-08",
+          "until": "2026-12-09",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-09",
+          "until": "2026-12-10",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-10",
+          "until": "2026-12-11",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-11",
+          "until": "2026-12-12",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-12",
+          "until": "2026-12-13",
+          "incomeCents": 391400,
+          "spendingCents": 140000
+        }
+      ],
+      "cards": [
+        {
+          "id": "demo-cartao-operacoes",
+          "name": "Operações",
+          "cents": 89000
+        },
+        {
+          "id": "demo-cartao-suprimentos",
+          "name": "Suprimentos",
+          "cents": 51000
+        }
+      ]
+    },
+    "month": {
+      "windows": [
+        {
+          "start": "2026-12-01",
+          "until": "2026-12-06",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-06",
+          "until": "2026-12-11",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-11",
+          "until": "2026-12-13",
+          "incomeCents": 391400,
+          "spendingCents": 140000
+        }
+      ],
+      "cards": [
+        {
+          "id": "demo-cartao-operacoes",
+          "name": "Operações",
+          "cents": 89000
+        },
+        {
+          "id": "demo-cartao-suprimentos",
+          "name": "Suprimentos",
+          "cents": 51000
+        }
+      ]
+    },
+    "year": {
+      "windows": [
+        {
+          "start": "2026-01-01",
+          "until": "2026-02-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-02-01",
+          "until": "2026-03-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-03-01",
+          "until": "2026-04-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-04-01",
+          "until": "2026-05-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-05-01",
+          "until": "2026-06-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-06-01",
+          "until": "2026-07-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-07-01",
+          "until": "2026-08-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-08-01",
+          "until": "2026-09-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-09-01",
+          "until": "2026-10-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-10-01",
+          "until": "2026-11-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-11-01",
+          "until": "2026-12-01",
+          "incomeCents": 0,
+          "spendingCents": 0
+        },
+        {
+          "start": "2026-12-01",
+          "until": "2026-12-13",
+          "incomeCents": 391400,
+          "spendingCents": 140000
+        }
+      ],
+      "cards": [
+        {
+          "id": "demo-cartao-operacoes",
+          "name": "Operações",
+          "cents": 89000
+        },
+        {
+          "id": "demo-cartao-suprimentos",
+          "name": "Suprimentos",
+          "cents": 51000
+        }
+      ]
+    }
+  }
+}

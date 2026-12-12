@@ -1,0 +1,210 @@
+:root {
+    color-scheme: dark;
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: #fafafa;
+    background: #000;
+}
+* { box-sizing: border-box; }
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 16px;
+}
+.login-card {
+    position: relative;
+    width: min(100%, 420px);
+    padding: 56px clamp(16px, 7vw, 32px) 36px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid #252525;
+    border-radius: 40px;
+    background: #121212;
+}
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    width: 48px;
+    height: 4px;
+    border-radius: 8px;
+    background: #444;
+    translate: -50%;
+}
+h1 { margin: 0; font-size: clamp(24px, 7vw, 28px); letter-spacing: -.035em; }
+.login-hint { margin: 12px 0 0; color: #a5a5a5; font-size: 15px; line-height: 1.5; }
+.pin-field {
+    --slot: clamp(44px, 15vw, 64px);
+    position: relative;
+    margin: clamp(40px, 11vw, 72px) auto 22px;
+}
+.pin-input {
+    width: min(100%, 280px);
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #616161;
+    background: #191919;
+    color: inherit;
+    font: inherit;
+    font-size: 20px;
+    text-align: center;
+}
+.pin-track, .pin-runner, .pin-burst { display: none; }
+[data-enhanced] .pin-field { width: max-content; max-width: 100%; }
+[data-enhanced] .pin-track {
+    display: grid;
+    grid-template-columns: repeat(4, var(--slot));
+    gap: clamp(8px, 3.5vw, 16px);
+}
+[data-enhanced] .pin-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    opacity: 0;
+    cursor: text;
+    z-index: 2;
+}
+.pin-slot {
+    display: grid;
+    place-items: center;
+    width: var(--slot);
+    height: var(--slot);
+    border: 2px solid #383838;
+    border-radius: 16px;
+    background: #181818;
+    font-size: 24px;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.pin-field:focus-within .pin-slot[data-current] {
+    transform: scale(1.08);
+    border-color: #f05133;
+    box-shadow: 0 6px 20px #f0513344;
+}
+.login-feedback {
+    min-height: 24px;
+    margin: 0 0 12px;
+    color: #a5a5a5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+[data-state="error"] .login-feedback { color: #ff9c89; }
+:is([data-state="success"], [data-state="success-still"]) .login-feedback {
+    color: #4ade80;
+    font-weight: 600;
+}
+.login-button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 24px;
+    background: #252525;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.login-button:hover { background: #373737; }
+.login-button:focus-visible { outline: 2px solid #f05133; outline-offset: 3px; }
+.login-button:disabled { opacity: .55; cursor: default; }
+:is([data-state="playing"], [data-state^="success"]) .login-button { visibility: hidden; }
+[data-state="playing"] .pin-slot { animation: clear-slot .16s var(--clear-delay, 0s) both; }
+[data-state="playing"] .pin-slot:nth-child(2) { --clear-delay: .39s; }
+[data-state="playing"] .pin-slot:nth-child(3) { --clear-delay: .69s; }
+[data-state="playing"] .pin-slot:nth-child(4) { --clear-delay: .96s; }
+[data-state^="success"] .pin-slot { visibility: hidden; }
+:is([data-state="playing"], [data-state^="success"]) .pin-runner {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    left: calc((100% - var(--slot)) / 2);
+    width: var(--slot);
+    height: var(--slot);
+    border-radius: 50%;
+    background: #4ade80;
+    color: #062911;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 0 0 28px #22c55e55;
+    z-index: 3;
+}
+[data-state="playing"] .pin-runner {
+    color: transparent;
+    background: #f05133;
+    box-shadow: none;
+    animation: run-pin 1.35s linear both, chomp .26s ease-in-out 4 both;
+}
+[data-state="success"] .pin-burst {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--slot);
+    height: var(--slot);
+    border: 2px solid #4ade80;
+    border-radius: 50%;
+    translate: -50% -50%;
+    box-shadow: 25px 32px 0 -26px #4ade80, -31px 17px 0 -26px #16a34a,
+        30px -24px 0 -26px #4ade80, -22px -30px 0 -26px #22c55e;
+    pointer-events: none;
+    animation: pin-burst .55s ease-out both;
+}
+@keyframes clear-slot { to { transform: scale(.22); opacity: 0; } }
+@keyframes run-pin {
+    0% { left: 0; }
+    73% {
+        left: calc(100% - var(--slot));
+        animation-timing-function: ease-out;
+    }
+    100% { left: calc((100% - var(--slot)) / 2); }
+}
+@keyframes chomp {
+    0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 23%, 100% 50%, 100% 77%, 100% 100%, 0 100%); }
+    50% { clip-path: polygon(0 0, 100% 0, 100% 23%, 50% 50%, 100% 77%, 100% 100%, 0 100%); }
+}
+@keyframes pin-burst {
+    from { opacity: .75; transform: scale(.65); }
+    to { opacity: 0; transform: scale(2.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}
+
+.login-intro {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 4;
+    background: #000;
+}
+.login-intro[hidden] { display: none; }
+.login-particles { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.intro-animated .login-particles { visibility: visible; }
+.intro-animated .intro-wordmark { visibility: hidden; }
+.intro-wordmark {
+    margin: 0;
+    font-size: clamp(42px, 12vw, 104px);
+    font-weight: 850;
+    letter-spacing: -.05em;
+}
+.intro-skip {
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    border: 1px solid #2f2f2f;
+    border-radius: 999px;
+    padding: 11px 19px;
+    color: #c7c7c7;
+    background: #121212;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.intro-skip:hover { color: #fff; border-color: #656565; }
+.intro-skip:focus-visible { outline: 2px solid #f05133; outline-offset: 3px; }
+.intro-leaving { opacity: 0; transition: opacity .24s ease; }

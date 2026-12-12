@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar no NexusCore</title>
+  <link rel="stylesheet" href="./login.css">
+  <script type="module" src="./login.js"></script>
+<link rel="stylesheet" href="../retorno.css">
+</head>
+<body>
+  <section class="login-intro" aria-label="Inicialização do NexusCore" hidden>
+    <canvas class="login-particles" aria-hidden="true"></canvas>
+    <p class="intro-wordmark" aria-hidden="true">NexusCore</p>
+    <button class="intro-skip" type="button">Ir para o login</button>
+  </section>
+  <main class="login-card">
+    <h1>Entrar no NexusCore</h1>
+    <p class="login-hint" id="login-hint">Digite o código da demonstração.</p>
+    <form action="./index.html" method="post" class="login-form">
+      <div class="pin-field">
+        <div class="pin-track" aria-hidden="true">
+          <span class="pin-slot"></span><span class="pin-slot"></span>
+          <span class="pin-slot"></span><span class="pin-slot"></span>
+        </div>
+        <input class="pin-input" name="pin" type="password" aria-label="Senha de quatro dígitos"
+          aria-describedby="login-hint login-feedback" inputmode="numeric" autocomplete="current-password"
+          maxlength="4" pattern="[0-9]{4}" required>
+        <span class="pin-runner" aria-hidden="true">✓</span>
+        <span class="pin-burst" aria-hidden="true"></span>
+      </div>
+      <p class="login-feedback" id="login-feedback" role="status"></p>
+      <button class="login-button" type="submit">Entrar</button>
+    </form>
+  </main>
+<a class="senac-retorno" href="../">Voltar à vitrine</a>
+</body>
+</html>
