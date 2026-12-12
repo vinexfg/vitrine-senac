@@ -268,12 +268,52 @@ function showIntro() {
 }
 
 
+function iniciarAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext
+    if (!Audio) return null
+
+    try {
+        const audio = new Audio()
+        if (audio.state === 'suspended') void audio.resume().catch(() => {})
+        return audio
+    } catch {
+        return null
+    }
+}
+
+function tocarTom(audio, inicio, frequencia, destino, duracao) {
+    const oscilador = audio.createOscillator()
+    const volume = audio.createGain()
+    oscilador.type = 'triangle'
+    oscilador.frequency.setValueAtTime(frequencia, inicio)
+    oscilador.frequency.exponentialRampToValueAtTime(destino, inicio + duracao)
+    volume.gain.setValueAtTime(0.0001, inicio)
+    volume.gain.linearRampToValueAtTime(0.055, inicio + 0.014)
+    volume.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao)
+    oscilador.connect(volume)
+    volume.connect(audio.destination)
+    oscilador.start(inicio)
+    oscilador.stop(inicio + duracao)
+}
+
 async function showSuccess() {
     input.blur()
     const reducedMotion = prefersReducedMotion()
+    const audio = iniciarAudio()
 
     if (!reducedMotion) {
         form.dataset.state = 'playing'
+        if (audio) {
+            try {
+                const inicio = audio.currentTime
+                slots.forEach((slot, indice) => {
+                    const tempo = getComputedStyle(slot).getPropertyValue('--clear-delay').trim()
+                    const atraso = (parseFloat(tempo) || 0) / (tempo.endsWith('ms') ? 1000 : 1)
+                    const frequencia = 330 + indice * 31
+                    tocarTom(audio, inicio + atraso, frequencia, frequencia * 1.36, 0.09)
+                })
+            } catch { /* O efeito visual continua quando o áudio está indisponível. */ }
+        }
         let timer
         const timeout = new Promise((resolve) => { timer = setTimeout(resolve, 1600) })
         const animations = runner.getAnimations?.() ?? []
@@ -284,6 +324,13 @@ async function showSuccess() {
         clearTimeout(timer)
     }
     form.dataset.state = reducedMotion ? 'success-still' : 'success'
+    if (audio) {
+        try {
+            const inicio = audio.currentTime
+            tocarTom(audio, inicio, 528, 580, 0.12)
+            tocarTom(audio, inicio + 0.11, 704, 766, 0.18)
+        } catch { /* A confirmação e a entrada permanecem disponíveis. */ }
+    }
     feedback.textContent = 'Acesso liberado'
     setTimeout(() => location.replace('./painel.html'), reducedMotion ? 650 : 900)
 }
