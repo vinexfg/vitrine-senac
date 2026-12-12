@@ -1,0 +1,31 @@
+﻿Monitor;Horario;Resultado;HTTP;Duracao (ms);Origem;Motivo da falha
+Relatórios de exemplo;12/12/2026 19:14:25;Falha;503;191;Automatica;Resposta de exemplo HTTP 503.
+Relatórios de exemplo;12/12/2026 19:14:15;Falha;503;204;Automatica;Resposta de exemplo HTTP 503.
+Relatórios de exemplo;12/12/2026 19:14:05;Falha;503;217;Automatica;Resposta de exemplo HTTP 503.
+Relatórios de exemplo;12/12/2026 19:13:55;Falha;503;193;Automatica;Resposta de exemplo HTTP 503.
+Relatórios de exemplo;12/12/2026 19:13:45;OK;200;206;Automatica;
+Relatórios de exemplo;12/12/2026 19:13:35;OK;200;219;Automatica;
+Relatórios de exemplo;12/12/2026 19:13:25;OK;200;195;Automatica;
+Relatórios de exemplo;12/12/2026 19:13:15;OK;200;208;Automatica;
+Relatórios de exemplo;12/12/2026 19:13:05;OK;200;221;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:55;OK;200;197;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:45;OK;200;210;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:35;OK;200;223;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:25;OK;200;199;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:15;OK;200;212;Automatica;
+Relatórios de exemplo;12/12/2026 19:12:05;OK;200;225;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:55;OK;200;201;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:45;OK;200;214;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:35;OK;200;227;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:25;OK;200;203;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:15;OK;200;216;Automatica;
+Relatórios de exemplo;12/12/2026 19:11:05;OK;200;192;Automatica;
+Relatórios de exemplo;12/12/2026 19:10:55;OK;200;205;Automatica;
+Relatórios de exemplo;12/12/2026 19:10:45;OK;200;218;Automatica;
+Relatórios de exemplo;12/12/2026 19:10:35;OK;200;194;Automatica;
+Relatórios de exemplo;12/12/2026 17:14:25;OK;200;207;Automatica;
+Relatórios de exemplo;12/12/2026 12:14:25;OK;200;220;Automatica;
+Relatórios de exemplo;12/12/2026 06:14:25;OK;200;196;Automatica;
+Relatórios de exemplo;11/12/2026 23:14:25;OK;200;209;Automatica;
+Relatórios de exemplo;10/12/2026 19:14:25;OK;200;222;Automatica;
+Relatórios de exemplo;08/12/2026 19:14:25;OK;200;198;Automatica;

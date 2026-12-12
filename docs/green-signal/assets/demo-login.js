@@ -131,7 +131,7 @@
       caixa.blur();
     });
     status.textContent = "Código recebido. Validando…";
-    const enviarFormulario = () => location.replace("./painel.html?v=a6ba4f0");
+    const enviarFormulario = () => location.replace("./painel.html?v=9597260");
     if (semAnimacao.matches) {
       setTimeout(enviarFormulario, 150);
       return;
@@ -148,6 +148,7 @@
   digitos.forEach((caixa, indice) => {
     caixa.addEventListener("input", () => {
       if (enviando) return;
+      delete grupo.dataset.erro;
       const digito = caixa.value.replace(/\D/g, "").slice(-1);
       caixa.value = digito;
       if (digito && indice < digitos.length - 1) digitos[indice + 1].focus();
@@ -169,6 +170,7 @@
     caixa.addEventListener("paste", (evento) => {
       evento.preventDefault();
       if (enviando) return;
+      delete grupo.dataset.erro;
       const colado = (evento.clipboardData?.getData("text") ?? "").replace(/\D/g, "").slice(0, 4);
       if (!colado) return;
       colado.split("").forEach((digito, posicao) => {

@@ -69,6 +69,7 @@
       const left = window.scrollX;
       let changed = false;
       for (const id of regions) {
+        if (id === "dashboard-monitors" && new URLSearchParams(location.search).has("q")) continue;
         const current = document.getElementById(id);
         const next = updated.getElementById(id);
         if (!current || !next || current === pointerRegion || current.contains(document.activeElement)) continue;
