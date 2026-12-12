@@ -4,7 +4,6 @@
   const note = document.getElementById("refresh-note");
   if (!dashboard || !toggle || !note) return;
 
-  const entranceKey = "gs_dashboard_entrance";
   const refreshKey = "gs_auto_refresh";
   const regions = [
     "dashboard-hero-status",
@@ -19,12 +18,10 @@
   let refreshAfterCheck = false;
   let pointerRegion = null;
 
+  // A classe is-entering já vem do template, para a animação começar na pintura.
+  setTimeout(() => dashboard.classList.remove("is-entering"), 1500);
+
   try {
-    if (!sessionStorage.getItem(entranceKey)) {
-      sessionStorage.setItem(entranceKey, "seen");
-      dashboard.classList.add("is-entering");
-      setTimeout(() => dashboard.classList.remove("is-entering"), 1400);
-    }
     const saved = localStorage.getItem(refreshKey);
     if (saved !== null) toggle.checked = saved === "true";
   } catch {
@@ -75,12 +72,26 @@
         const current = document.getElementById(id);
         const next = updated.getElementById(id);
         if (!current || !next || current === pointerRegion || current.contains(document.activeElement)) continue;
+        // Não troca a região sob o mouse: o clique não pode cair num cartão novo.
+        if (current.matches(":hover")) continue;
         if (current.querySelector('[data-check-active]')) continue;
         if (signature(current) === signature(next)) continue;
         current.replaceChildren(...next.childNodes);
+        for (const [chave, valor] of Object.entries(next.dataset)) {
+          current.dataset[chave] = valor;
+        }
         changed = true;
       }
+      // O gráfico é redesenhado pelo próprio script, sem recriar o contêiner.
+      const graficoAtual = document.getElementById("dashboard-chart");
+      const graficoNovo = updated.getElementById("dashboard-chart");
+      if (graficoAtual && graficoNovo && graficoAtual.dataset.points !== graficoNovo.dataset.points) {
+        graficoAtual.dataset.points = graficoNovo.dataset.points;
+        changed = true;
+      }
+
       if (changed) window.scrollTo({ top, left, behavior: "instant" });
+      document.dispatchEvent(new CustomEvent("dashboard-refreshed"));
       note.hidden = true;
     } catch {
       if (toggle.checked) {

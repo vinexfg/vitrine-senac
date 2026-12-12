@@ -5,165 +5,169 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14181e">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=a6ba4f0">
   <title>Novo monitor — Green Signal</title>
-  <link rel="stylesheet" href="assets/green-signal.css">
+  <link rel="stylesheet" href="assets/green-signal.css?v=a6ba4f0">
+
+<link rel="stylesheet" href="../backup/fontes.css">
+<link rel="stylesheet" href="assets/dashboard.css?v=a6ba4f0">
+<script src="assets/dashboard-shell.js?v=a6ba4f0" defer></script>
+
+
 
   <link rel="stylesheet" href="../retorno.css">
-  <script src="controle-demo.js" defer></script>
+  <script src="controle-demo.js?v=a6ba4f0" defer></script>
 </head>
-<body class="glassy-body">
-  <div class="signal-field signal-field--dashboard" aria-hidden="true">
-  <div class="signal-floor"></div>
-  <div class="signal-array">
-    <span class="signal-ring"></span>
-    <span class="signal-ring"></span>
-    <span class="signal-ring"></span>
-  </div>
-</div>
+<body class="glassy-body d1-page">
 
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
-
-  <header class="glass-topbar">
-    <div class="glass-topbar-inner">
-      <div class="glass-top-left">
-        <a class="glass-circle-btn" href="painel.html" title="Painel Principal" aria-label="Painel Principal">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </a>
-        <a class="brand" href="painel.html">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>Green <strong>Signal</strong></span>
-        </a>
-      </div>
-
-      <nav class="glass-segmented-nav" aria-label="Navegação principal">
-        <a class="glass-seg-item " href="painel.html">Painel</a>
-        <a class="glass-seg-item is-active" href="novo-monitor.html">Novo Monitor</a>
-        <a class="glass-seg-item" href="painel.html" target="_blank" rel="noopener">Demo Local</a>
-        <a class="glass-seg-item" href="painel.html" data-senac-admin rel="noopener">Admin</a>
-      </nav>
-
-      <div class="glass-top-right">
-        <a class="glass-circle-btn" href="novo-monitor.html" title="Cadastrar monitor" aria-label="Cadastrar monitor">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </a>
-        <span class="glass-avatar" title="demo">
-          <span class="glass-avatar-initials">DE</span>
-          <span class="glass-avatar-dot" aria-hidden="true"></span>
-        </span>
-        <form method="post" action="index.html" data-senac-exit>
-
-          <button class="glass-pill-btn" type="submit">Sair</button>
-        </form>
-      </div>
-    </div>
-  </header>
-
-  <aside class="glass-dock" aria-label="Atalhos rápidos">
-    <a class="glass-dock-btn " href="painel.html" title="Painel" aria-label="Painel">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-    </a>
-    <a class="glass-dock-btn is-active" href="novo-monitor.html" title="Novo Monitor" aria-label="Novo Monitor">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-    </a>
-    <a class="glass-dock-btn" href="painel.html" target="_blank" rel="noopener" title="Demo Local (8001)" aria-label="Demo Local">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-    </a>
-    <a class="glass-dock-btn" href="../nexus/index.html" target="_blank" rel="noopener" title="NexusCoreERP (8080)" aria-label="NexusCoreERP">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
-    </a>
-    <a class="glass-dock-btn" href="../backup/login.html" target="_blank" rel="noopener" title="BackupRestoreChecker (4174)" aria-label="BackupRestoreChecker">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
-    </a>
-    <a class="glass-dock-btn" href="painel.html" data-senac-admin rel="noopener" title="Django Admin" aria-label="Django Admin">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </a>
-  </aside>
-
 
   <main id="conteudo" class="container glass-main" tabindex="-1">
 
 
-<a class="back-link" href="painel.html">← Voltar ao painel</a>
-<section class="card form-card" aria-labelledby="form-title">
-  <header class="form-heading">
-    <h1 id="form-title">Cadastrar monitor</h1>
-    <p class="page-description">Configure a URL, os critérios HTTP e a validação opcional de JSON.</p>
-  </header>
-
-  <form method="post">
+<div class="d1-viewport">
+  <div class="d1-shell">
 
 
-    <div class="form-grid">
+<aside class="d1-sidebar">
+  <svg class="d1-sidebar-bg" viewBox="0 0 76 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M 36,0 L 76,0 L 76,800 L 36,800 A 36,36 0 0,1 0,764 L 0,36 A 36,36 0 0,1 36,0 Z" fill="#0e0f12" />
+  </svg>
 
-      <div class="field field-wide">
-        <label for="id_name">Nome</label>
-        <input type="text" name="name" placeholder="Ex.: API Demo Local ou ERP Oficina" maxlength="120" required id="id_name">
+  <div class="d1-sidebar-content">
+    <a class="d1-logo" href="painel.html?v=a6ba4f0" title="Green Signal" aria-label="Green Signal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="12" y="2" width="8" height="8" transform="rotate(45 12 2)" fill="#ffffff" rx="1.5" />
+        <rect x="12" y="12" width="8" height="8" transform="rotate(45 12 12)" fill="#ffffff" rx="1.5" />
+      </svg>
+    </a>
 
+    <nav class="d1-nav" aria-label="Navegação principal">
+      <a class="d1-nav-btn " href="painel.html?v=a6ba4f0" title="Painel" aria-label="Painel">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </a>
+      <a class="d1-nav-btn " href="painel.html?v=a6ba4f0#dashboard-monitors" title="Monitores" aria-label="Monitores">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+      </a>
+      <a class="d1-nav-btn is-active" href="novo-monitor.html?v=a6ba4f0" title="Novo monitor" aria-label="Novo monitor">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      </a>
+      <a class="d1-nav-btn " href="configuracoes.html?v=a6ba4f0" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+    </nav>
+
+    <div class="d1-sidebar-bottom">
+      <a class="d1-avatar" href="configuracoes.html?v=a6ba4f0" title="Demo" aria-label="Perfil de Demo">D</a>
+      <form method="post" action="index.html" data-senac-exit>
+
+        <button class="d1-logout" type="submit" title="Sair" aria-label="Sair">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>
+
+
+
+    <div class="d1-main">
+
+
+
+<header class="d1-page-head">
+  <div class="d1-page-copy">
+    <a class="d1-back" href="painel.html?v=a6ba4f0">← Voltar ao painel</a>
+    <h1 class="d1-greeting">Novo monitor</h1>
+    <p class="d1-subtext">Configure a URL, os critérios HTTP e a validação opcional de JSON.</p>
+  </div>
+</header>
+
+
+<div class="d1-stack">
+  <section class="d1-card d1-panel" aria-labelledby="form-title">
+    <div class="d1-panel-head">
+      <div>
+        <h2 class="d1-panel-title" id="form-title">Dados do monitor</h2>
+        <p class="d1-panel-sub">Os campos marcados são usados a cada checagem automática.</p>
+      </div>
+    </div>
+
+    <form method="post" class="d1-form">
+
+
+
+      <div class="d1-form-grid">
+
+        <div class="d1-field d1-field-wide">
+          <label for="id_name">Nome</label>
+          <input type="text" name="name" placeholder="Ex.: API Demo Local ou ERP Oficina" maxlength="120" required id="id_name">
+
+
+        </div>
+
+        <div class="d1-field d1-field-wide">
+          <label for="id_url">URL</label>
+          <input type="url" name="url" placeholder="http://127.0.0.1:8001/health" maxlength="500" required id="id_url">
+
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_check_interval_seconds">Intervalo de checagem (segundos)</label>
+          <input type="number" name="check_interval_seconds" value="15" min="0" max="86400" required id="id_check_interval_seconds">
+
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_timeout_seconds">Tempo limite (segundos)</label>
+          <input type="number" name="timeout_seconds" value="5" min="0" max="120" required id="id_timeout_seconds">
+
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_expected_status_code">Código HTTP esperado</label>
+          <input type="number" name="expected_status_code" value="200" min="0" max="599" required id="id_expected_status_code">
+
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_latency_threshold_ms">Limite de lentidão (ms)</label>
+          <input type="number" name="latency_threshold_ms" value="500" min="0" max="60000" required id="id_latency_threshold_ms">
+
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_json_field_path">Campo JSON esperado (opcional)</label>
+          <input type="text" name="json_field_path" placeholder="Ex.: status ou data.status" maxlength="120" aria-describedby="id_json_field_path_helptext" id="id_json_field_path">
+          <div class="d1-help" id="id_json_field_path_helptext">Ex.: status ou servico.status</div>
+
+        </div>
+
+        <div class="d1-field">
+          <label for="id_json_expected_value">Valor JSON esperado (opcional)</label>
+          <input type="text" name="json_expected_value" placeholder="Ex.: ok" maxlength="120" aria-describedby="id_json_expected_value_helptext" id="id_json_expected_value">
+          <div class="d1-help" id="id_json_expected_value_helptext">Ex.: ok</div>
+
+        </div>
 
       </div>
 
-      <div class="field field-wide">
-        <label for="id_url">URL</label>
-        <input type="url" name="url" placeholder="http://127.0.0.1:8001/health" maxlength="500" required id="id_url">
-
-
+      <div class="d1-form-actions">
+        <button type="submit" class="d1-btn d1-btn-dark-solid">Criar monitor</button>
+        <a class="d1-btn d1-btn-ghost" href="painel.html?v=a6ba4f0">Cancelar</a>
       </div>
-
-      <div class="field">
-        <label for="id_check_interval_seconds">Intervalo de checagem (segundos)</label>
-        <input type="number" name="check_interval_seconds" value="15" min="0" max="86400" required id="id_check_interval_seconds">
-
-
-      </div>
-
-      <div class="field">
-        <label for="id_timeout_seconds">Tempo limite (segundos)</label>
-        <input type="number" name="timeout_seconds" value="5" min="0" max="120" required id="id_timeout_seconds">
-
-
-      </div>
-
-      <div class="field">
-        <label for="id_expected_status_code">Código HTTP esperado</label>
-        <input type="number" name="expected_status_code" value="200" min="0" max="599" required id="id_expected_status_code">
-
-
-      </div>
-
-      <div class="field">
-        <label for="id_latency_threshold_ms">Limite de lentidão (ms)</label>
-        <input type="number" name="latency_threshold_ms" value="500" min="0" max="60000" required id="id_latency_threshold_ms">
-
-
-      </div>
-
-      <div class="field">
-        <label for="id_json_field_path">Campo JSON esperado (opcional)</label>
-        <input type="text" name="json_field_path" placeholder="Ex.: status ou data.status" maxlength="120" aria-describedby="id_json_field_path_helptext" id="id_json_field_path">
-
-        <div class="help" id="id_json_field_path_helptext">Ex.: status ou servico.status</div>
-
-
-      </div>
-
-      <div class="field">
-        <label for="id_json_expected_value">Valor JSON esperado (opcional)</label>
-        <input type="text" name="json_expected_value" placeholder="Ex.: ok" maxlength="120" aria-describedby="id_json_expected_value_helptext" id="id_json_expected_value">
-
-        <div class="help" id="id_json_expected_value_helptext">Ex.: ok</div>
-
-
-      </div>
+    </form>
+  </section>
+</div>
 
     </div>
-    <div class="action-group form-actions">
-      <button type="submit" class="btn btn-primary">Criar monitor</button>
-      <a class="btn" href="painel.html">Cancelar</a>
-    </div>
-  </form>
-</section>
+  </div>
+</div>
 
   </main>
 

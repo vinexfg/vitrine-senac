@@ -131,7 +131,7 @@
       caixa.blur();
     });
     status.textContent = "Código recebido. Validando…";
-    const enviarFormulario = () => location.replace("./painel.html");
+    const enviarFormulario = () => location.replace("./painel.html?v=a6ba4f0");
     if (semAnimacao.matches) {
       setTimeout(enviarFormulario, 150);
       return;
