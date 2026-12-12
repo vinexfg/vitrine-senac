@@ -109,16 +109,6 @@ h1 { margin: 0; font-size: clamp(24px, 7vw, 28px); letter-spacing: -.035em; }
     cursor: pointer;
 }
 .login-button:hover { background: #373737; }
-.login-replay {
-    margin-top: 16px;
-    border: 0;
-    background: transparent;
-    color: #c3c3c3;
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
 .login-button:focus-visible { outline: 2px solid #f05133; outline-offset: 3px; }
 .login-button:disabled { opacity: .55; cursor: default; }
 :is([data-state="playing"], [data-state^="success"]) .login-button { visibility: hidden; }
