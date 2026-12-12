@@ -1,0 +1,172 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14181e">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Editar monitor — Green Signal</title>
+  <link rel="stylesheet" href="assets/green-signal.css">
+
+  <link rel="stylesheet" href="../retorno.css">
+  <script src="controle-demo.js" defer></script>
+</head>
+<body class="glassy-body">
+  <div class="signal-field signal-field--dashboard" aria-hidden="true">
+  <div class="signal-floor"></div>
+  <div class="signal-array">
+    <span class="signal-ring"></span>
+    <span class="signal-ring"></span>
+    <span class="signal-ring"></span>
+  </div>
+</div>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+
+  <header class="glass-topbar">
+    <div class="glass-topbar-inner">
+      <div class="glass-top-left">
+        <a class="glass-circle-btn" href="painel.html" title="Painel Principal" aria-label="Painel Principal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </a>
+        <a class="brand" href="painel.html">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Green <strong>Signal</strong></span>
+        </a>
+      </div>
+
+      <nav class="glass-segmented-nav" aria-label="Navegação principal">
+        <a class="glass-seg-item " href="painel.html">Painel</a>
+        <a class="glass-seg-item " href="novo-monitor.html">Novo Monitor</a>
+        <a class="glass-seg-item" href="painel.html" target="_blank" rel="noopener">Demo Local</a>
+        <a class="glass-seg-item" href="painel.html" data-senac-admin rel="noopener">Admin</a>
+      </nav>
+
+      <div class="glass-top-right">
+        <a class="glass-circle-btn" href="novo-monitor.html" title="Cadastrar monitor" aria-label="Cadastrar monitor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+        <span class="glass-avatar" title="demo">
+          <span class="glass-avatar-initials">DE</span>
+          <span class="glass-avatar-dot" aria-hidden="true"></span>
+        </span>
+        <form method="post" action="index.html" data-senac-exit>
+
+          <button class="glass-pill-btn" type="submit">Sair</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <aside class="glass-dock" aria-label="Atalhos rápidos">
+    <a class="glass-dock-btn " href="painel.html" title="Painel" aria-label="Painel">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    </a>
+    <a class="glass-dock-btn " href="novo-monitor.html" title="Novo Monitor" aria-label="Novo Monitor">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+    </a>
+    <a class="glass-dock-btn" href="painel.html" target="_blank" rel="noopener" title="Demo Local (8001)" aria-label="Demo Local">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </a>
+    <a class="glass-dock-btn" href="../nexus/index.html" target="_blank" rel="noopener" title="NexusCoreERP (8080)" aria-label="NexusCoreERP">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+    </a>
+    <a class="glass-dock-btn" href="../backup/login.html" target="_blank" rel="noopener" title="BackupRestoreChecker (4174)" aria-label="BackupRestoreChecker">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+    </a>
+    <a class="glass-dock-btn" href="painel.html" data-senac-admin rel="noopener" title="Django Admin" aria-label="Django Admin">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </a>
+  </aside>
+
+
+  <main id="conteudo" class="container glass-main" tabindex="-1">
+
+
+<a class="back-link" href="painel.html">← Voltar ao painel</a>
+<section class="card form-card" aria-labelledby="form-title">
+  <header class="form-heading">
+    <h1 id="form-title">Editar monitor: Relatórios de exemplo</h1>
+    <p class="page-description">Configure a URL, os critérios HTTP e a validação opcional de JSON.</p>
+  </header>
+
+  <form method="post">
+
+
+    <div class="form-grid">
+
+      <div class="field field-wide">
+        <label for="id_name">Nome</label>
+        <input type="text" name="name" value="Relatórios de exemplo" placeholder="Ex.: API Demo Local ou ERP Oficina" maxlength="120" required id="id_name">
+
+
+      </div>
+
+      <div class="field field-wide">
+        <label for="id_url">URL</label>
+        <input type="url" name="url" value="https://relatorios.exemplo/health" placeholder="http://127.0.0.1:8001/health" maxlength="500" required id="id_url">
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_check_interval_seconds">Intervalo de checagem (segundos)</label>
+        <input type="number" name="check_interval_seconds" value="10" min="0" max="86400" required id="id_check_interval_seconds">
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_timeout_seconds">Tempo limite (segundos)</label>
+        <input type="number" name="timeout_seconds" value="5" min="0" max="120" required id="id_timeout_seconds">
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_expected_status_code">Código HTTP esperado</label>
+        <input type="number" name="expected_status_code" value="200" min="0" max="599" required id="id_expected_status_code">
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_latency_threshold_ms">Limite de lentidão (ms)</label>
+        <input type="number" name="latency_threshold_ms" value="500" min="0" max="60000" required id="id_latency_threshold_ms">
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_json_field_path">Campo JSON esperado (opcional)</label>
+        <input type="text" name="json_field_path" value="status" placeholder="Ex.: status ou data.status" maxlength="120" aria-describedby="id_json_field_path_helptext" id="id_json_field_path">
+
+        <div class="help" id="id_json_field_path_helptext">Ex.: status ou servico.status</div>
+
+
+      </div>
+
+      <div class="field">
+        <label for="id_json_expected_value">Valor JSON esperado (opcional)</label>
+        <input type="text" name="json_expected_value" value="ok" placeholder="Ex.: ok" maxlength="120" aria-describedby="id_json_expected_value_helptext" id="id_json_expected_value">
+
+        <div class="help" id="id_json_expected_value_helptext">Ex.: ok</div>
+
+
+      </div>
+
+    </div>
+    <div class="action-group form-actions">
+      <button type="submit" class="btn btn-primary">Salvar alterações</button>
+      <a class="btn" href="monitor-3.html">Cancelar</a>
+    </div>
+  </form>
+</section>
+
+  </main>
+
+  <a class="senac-retorno" href="../index.html">Voltar à vitrine</a>
+</body>
+</html>

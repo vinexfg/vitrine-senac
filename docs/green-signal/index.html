@@ -1,93 +1,78 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c100f">
-  <meta name="description" content="Green Signal monitora disponibilidade, latência e incidentes de sites e APIs.">
-  <title>Green Signal — Monitoramento de sites e APIs</title>
-  <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="../retorno.css">
+  <meta name="theme-color" content="#14181e">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Entrar — Green Signal</title>
+  <link rel="stylesheet" href="assets/green-signal.css">
+
+<link rel="stylesheet" href="assets/demo-login.css">
+<script src="assets/demo-login.js" defer></script>
+
+  <link rel="stylesheet" href="../retorno.css">
 </head>
-<body id="topo">
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="site-header container">
-    <a class="brand" href="#topo" aria-label="Green Signal, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Green<span>Signal</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#recursos">Recursos</a>
-      <a class="nav-cta" href="#painel">Ver painel <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
+<body class="glassy-body">
+  <div class="access-backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <main id="conteudo">
-    <section class="console-wrap container" id="painel" aria-labelledby="dashboard-title" tabindex="-1">
-      <div class="console-frame">
-        <header class="console-top"><span><span class="signal-dot" aria-hidden="true"></span> Central de operações</span><span class="demo-label">Dados de demonstração</span></header>
-        <div class="console-layout">
-          <aside class="console-sidebar" aria-label="Navegação da demonstração">
-            <p>Monitoramento</p>
-            <nav aria-label="Seções do painel">
-              <a href="#painel"><span aria-hidden="true">▦</span> Visão geral</a>
-              <a href="#monitores"><span aria-hidden="true">◉</span> Monitores</a>
-              <a href="#incidentes"><span aria-hidden="true">◇</span> Incidentes</a>
-            </nav>
-          </aside>
 
-          <div class="console-main">
-            <div class="console-heading"><div><h1 id="dashboard-title">Visão geral</h1><p>Saúde dos serviços nas últimas 24 horas.</p></div><span class="time-label"><span aria-hidden="true">◷</span> Últimas 24 h</span></div>
 
-            <dl class="metrics" aria-label="Indicadores da operação">
-              <div><dt>Disponibilidade</dt><dd class="green">99,96<span>%</span><small>Consolidada no período</small></dd></div>
-              <div><dt>Latência média</dt><dd>142 <span>ms</span><small>Tempo de resposta</small></dd></div>
-              <div><dt>Operacionais</dt><dd>7<span> / 8</span><small>Serviços monitorados</small></dd></div>
-              <div><dt>Incidentes abertos</dt><dd class="coral">1<small>Requer atenção</small></dd></div>
-            </dl>
+  <main id="conteudo" class="container glass-main" tabindex="-1">
 
-            <div class="analytics">
-              <figure class="surface chart">
-                <figcaption><h3>Tempo de resposta</h3><p>Média por hora · em milissegundos</p></figcaption>
-                <div class="chart-area" role="img" aria-label="Gráfico de latência. A média horária ficou entre 80 e 260 milissegundos nas últimas 24 horas, com pico no início da tarde.">
-                  <div class="chart-axis" aria-hidden="true"><span>300</span><span>200</span><span>100</span><span>0</span></div>
-                  <div class="chart-bars" aria-hidden="true">
-                    <i style="--height:29%"></i><i style="--height:35%"></i><i style="--height:33%"></i><i style="--height:39%"></i><i style="--height:35%"></i><i style="--height:46%"></i><i style="--height:41%"></i><i style="--height:48%"></i><i style="--height:42%"></i><i style="--height:44%"></i><i style="--height:57%"></i><i style="--height:64%"></i><i style="--height:87%" class="bar-peak"></i><i style="--height:68%"></i><i style="--height:62%"></i><i style="--height:52%"></i><i style="--height:45%"></i><i style="--height:51%"></i><i style="--height:42%"></i><i style="--height:46%"></i><i style="--height:34%"></i><i style="--height:41%"></i><i style="--height:37%"></i><i style="--height:35%"></i>
-                  </div>
-                  <div class="chart-time" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
-                </div>
-              </figure>
-              <section class="surface incident" id="incidentes" aria-labelledby="incident-title" tabindex="-1">
-                <div class="incident-title"><h3 id="incident-title">Incidentes</h3><span class="state state-down">1 aberto</span></div>
-                <div class="incident-item"><span class="incident-icon" aria-hidden="true">!</span><div><strong>Emissão de relatórios</strong><p>O serviço respondeu com HTTP 503.</p><small>Hoje às 14:32</small></div></div>
-                <details><summary>Ver detalhes do incidente</summary><p>O painel sinaliza o incidente após duas checagens consecutivas com falha. Uma resposta válida encerra o incidente.</p></details>
-              </section>
-            </div>
 
-            <section class="surface monitors" id="monitores" aria-labelledby="monitors-title" tabindex="-1">
-              <div class="monitors-title"><h3 id="monitors-title">Monitores</h3><span>3 de 8 serviços</span></div>
-              <table>
-                <thead><tr><th scope="col">Serviço</th><th scope="col">Status</th><th scope="col">Resposta</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">NexusCoreERP</th><td><span class="state state-up">Operacional</span></td><td>108 ms</td></tr>
-                  <tr><th scope="row">Backup Restore Checker</th><td><span class="state state-up">Operacional</span></td><td>156 ms</td></tr>
-                  <tr><th scope="row">Emissão de relatórios</th><td><span class="state state-down">Indisponível</span></td><td>—</td></tr>
-                </tbody>
-              </table>
-            </section>
-          </div>
-        </div>
+<div class="access-stage">
+  <section id="access-card" class="access-card" aria-labelledby="login-title">
+    <div class="brand access-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Green <strong>Signal</strong></span>
+    </div>
+
+    <div class="otp-copy">
+      <h1 id="login-title">Confirme seu código</h1>
+    </div>
+
+
+
+    <form id="access-form" method="post" novalidate>
+
+      <input type="hidden" name="next" value="">
+      <input type="hidden" name="password" id="id_password" value="">
+
+      <div class="otp-inputs" id="access-pin" role="group" aria-label="Código de acesso de quatro dígitos">
+        <svg class="otp-path" viewBox="-100 -100 200 200" aria-hidden="true">
+          <defs>
+            <mask id="otp-reveal" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200">
+              <path class="otp-reveal-path" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" />
+            </mask>
+          </defs>
+          <path class="otp-dashes" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" mask="url(#otp-reveal)" />
+        </svg>
+
+        <span class="otp-shock" aria-hidden="true"></span>
+
+        <span class="otp-box otp-box-first">
+          <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1">
+          <svg class="otp-tick" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 13l4 4L19 7" pathLength="1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="otp-box"><input class="otp-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 2"></span>
+        <span class="otp-box"><input class="otp-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 3"></span>
+        <span class="otp-box"><input class="otp-digit" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Dígito 4"></span>
       </div>
-    </section>
 
-    <section class="features container" id="recursos" aria-labelledby="features-title" tabindex="-1">
-      <h2 id="features-title">O que o Green Signal monitora</h2>
-      <div class="feature-grid">
-        <article><span class="feature-icon" aria-hidden="true">◉</span><h3>Disponibilidade</h3><p>Configure checagens HTTP para sites e APIs e veja se cada serviço está respondendo.</p></article>
-        <article><span class="feature-icon" aria-hidden="true">⌁</span><h3>Latência</h3><p>Defina um limite de resposta por serviço e acompanhe quando ele fica mais lento.</p></article>
-        <article><span class="feature-icon" aria-hidden="true">◇</span><h3>Incidentes</h3><p>Consulte quando a falha começou, quanto tempo durou e quando o serviço voltou ao ar.</p></article>
+      <div class="footer-area">
+        <p class="access-status" role="status"></p>
       </div>
-    </section>
+    </form>
+  </section>
+</div>
+
   </main>
 
-  <footer class="site-footer container"><a class="brand" href="#topo" aria-label="Green Signal, início"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Green<span>Signal</span></a><a href="#topo">Voltar ao topo ↑</a></footer>
-<a class="senac-retorno" href="../">Voltar à vitrine</a>
+  <a class="senac-retorno" href="../index.html">Voltar à vitrine</a>
 </body>
 </html>
