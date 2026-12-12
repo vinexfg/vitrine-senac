@@ -42,10 +42,7 @@
   async function nexus(url, method) {
     const path = url.pathname
     if (path === '/health') return json({ status: 'ok', service: 'NexusCoreERP' })
-    if (path === '/api/logout' && method === 'POST') {
-      sessionStorage.removeItem('senac-nexus')
-      return json({ ok: true })
-    }
+    if (path === '/api/logout' && method === 'POST') return json({ ok: true })
     if (method !== 'GET') return error('Este painel de demonstração é de leitura.', 405)
     if (path === '/api/session') return json({ role: 'consulta', presentation: true })
 
@@ -116,8 +113,6 @@
   }
 
   if (panel === 'nexus') {
-    if (sessionStorage.getItem('senac-nexus') !== '1') location.replace('./index.html')
-
     const NativeEventSource = window.EventSource
     window.EventSource = class DemoEventSource extends EventTarget {
       constructor(url, options) {

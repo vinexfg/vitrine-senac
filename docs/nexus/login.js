@@ -92,7 +92,14 @@ async function showSuccess() {
 
     if (!reducedMotion) {
         form.dataset.state = 'playing'
-        await Promise.allSettled(runner.getAnimations().map((animation) => animation.finished))
+        let timer
+        const timeout = new Promise((resolve) => { timer = setTimeout(resolve, 1600) })
+        const animations = runner.getAnimations?.() ?? []
+        await Promise.race([
+            animations.length ? Promise.allSettled(animations.map((animation) => animation.finished)) : timeout,
+            timeout,
+        ])
+        clearTimeout(timer)
     }
     form.dataset.state = reducedMotion ? 'success-still' : 'success'
     feedback.textContent = 'Acesso liberado'
@@ -110,7 +117,6 @@ async function submitPin(event) {
     feedback.textContent = 'Verificando…'
 
     if (input.value === '1010') {
-        sessionStorage.setItem('senac-nexus', '1')
         void showSuccess()
         return
     }
@@ -139,4 +145,10 @@ input.addEventListener('focus', paintSlots)
 input.addEventListener('select', paintSlots)
 input.addEventListener('keyup', paintSlots)
 paintSlots()
-if (!new URLSearchParams(location.search).has('retorno')) showIntro()
+const replay = document.querySelector('.login-replay')
+replay.hidden = false
+replay.addEventListener('click', () => {
+    replay.hidden = true
+    showIntro()
+}, { once: true })
+input.focus({ preventScroll: true })

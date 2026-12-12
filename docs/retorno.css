@@ -6,3 +6,4 @@
   font: 600 13px/1.4 system-ui, sans-serif;
 }
 .senac-retorno:focus-visible { outline: 3px solid #96d8eb; outline-offset: 3px; }
+.senac-carregando { padding: clamp(24px, 8vw, 90px); font-family: system-ui, sans-serif; }
