@@ -27,17 +27,24 @@
     return Math.round(alvo.top - caixa.top + alvo.height / 2);
   }
 
+  // O vão tem duas curvas em S no topo e na base e uma ponta redonda de
+  // raio 12 no meio. A ponta redonda evita o bico fino que mostrava degraus.
   function aplicar(y, altura) {
     const largura = 76;
-    const profundidade = 20;
+    const ombro = 36; // onde a ponta redonda começa
+    const bico = 22; // ponto mais fundo do vão
+    const raio = ombro - bico; // 14: raio da ponta
+    const k = +(raio * 0.5523).toFixed(2); // ajuste do arco de círculo
     const alcance = 44;
-    const topo = Math.max(30, y - alcance);
-    const base = Math.min(altura - 30, y + alcance);
+    const topo = Math.max(24, y - alcance);
+    const base = Math.min(altura - 24, y + alcance);
     path.setAttribute(
       "d",
       `M 36,0 L ${largura},0 L ${largura},${topo} ` +
-        `C ${largura},${y - 22} ${profundidade},${y - 24} ${profundidade},${y} ` +
-        `C ${profundidade},${y + 24} ${largura},${y + 22} ${largura},${base} ` +
+        `C ${largura},${topo + 24} ${ombro + 22},${y - raio} ${ombro},${y - raio} ` +
+        `C ${ombro - k},${y - raio} ${bico},${y - k} ${bico},${y} ` +
+        `C ${bico},${y + k} ${ombro - k},${y + raio} ${ombro},${y + raio} ` +
+        `C ${ombro + 22},${y + raio} ${largura},${base - 24} ${largura},${base} ` +
         `L ${largura},${altura} L 36,${altura} A 36,36 0 0,1 0,${altura - 36} ` +
         `L 0,36 A 36,36 0 0,1 36,0 Z`
     );
@@ -51,10 +58,10 @@
     cancelAnimationFrame(animacao);
     const inicio = yAtual;
     const partida = performance.now();
-    const duracao = 380;
+    const duracao = 420;
     const passo = (agora) => {
       const t = Math.max(0, Math.min(1, (agora - partida) / duracao));
-      const suave = 1 - (1 - t) ** 3;
+      const suave = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       aplicar(inicio + (destino - inicio) * suave, altura);
       if (t < 1) animacao = requestAnimationFrame(passo);
     };

@@ -65,6 +65,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  shape-rendering: geometricPrecision;
   pointer-events: none;
 }
 
