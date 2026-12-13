@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da venda à recuperação dos dados — Apresentação Senac</title>
+<style>
+  :root{
+    --ink:#f4f8f5;
+    --soft:#9cb2a6;
+    --accent:#2ee06a;
+    --paper:#080d0a;
+    --tint:#12201a;
+    --line:rgba(46,224,106,.32);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:#040705;color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow:hidden;
+    display:grid;place-items:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- palco 16:9 ---------- */
+  .stage{
+    position:relative;width:1280px;height:720px;flex:0 0 auto;
+    background:var(--paper);border-radius:16px;overflow:hidden;
+    transform-origin:center center;
+    box-shadow:0 40px 120px rgba(0,0,0,.65), 0 0 0 1px rgba(244,248,245,.07);
+  }
+  .stage::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 78% -10%, rgba(46,224,106,.10), transparent 70%),
+      radial-gradient(700px 420px at 8% 108%, rgba(46,224,106,.07), transparent 70%),
+      linear-gradient(rgba(244,248,245,.028) 1px, transparent 1px) 0 0/100% 44px,
+      linear-gradient(90deg, rgba(244,248,245,.028) 1px, transparent 1px) 0 0/44px 100%;
+    mask-image:radial-gradient(circle at 50% 45%, #000 55%, rgba(0,0,0,.35));
+  }
+
+  /* ---------- slides ---------- */
+  .slide{
+    position:absolute;inset:0;display:none;
+    padding:58px 72px 104px;
+    background:var(--bg,transparent);
+  }
+  .slide.active{display:flex;flex-direction:column;justify-content:center}
+
+  .a{animation:rise .66s cubic-bezier(.22,.9,.24,1) both;animation-delay:calc(var(--d,0)*80ms)}
+  @keyframes rise{
+    from{opacity:0;transform:translateY(22px) scale(.985)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pop{
+    0%{opacity:0;transform:scale(.86)}
+    60%{opacity:1;transform:scale(1.03)}
+    100%{opacity:1;transform:scale(1)}
+  }
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:14px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;
+  }
+  .kicker::before{
+    content:"";width:26px;height:2px;background:var(--accent);border-radius:2px;
+    animation:grow .7s cubic-bezier(.22,.9,.24,1) both;
+  }
+  @keyframes grow{from{width:0;opacity:0}to{width:26px;opacity:1}}
+
+  h1{font-size:64px;line-height:1.04;margin:0;letter-spacing:-.02em;font-weight:700}
+  h1 .hl{color:var(--accent)}
+  h2{font-size:44px;line-height:1.1;margin:8px 0 0;letter-spacing:-.02em;font-weight:700}
+  .sub{font-size:20px;color:var(--soft);line-height:1.55;margin:0}
+
+  /* ---------- capa ---------- */
+  .capa{display:flex;flex-direction:column;justify-content:center;flex:1 1 auto}
+  .capa h1{max-width:860px}
+  .capa .rule{
+    height:2px;width:0;margin:26px 0 24px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),rgba(46,224,106,0));
+    animation:rule 1s .5s cubic-bezier(.22,.9,.24,1) forwards;
+  }
+  @keyframes rule{to{width:420px}}
+  .capa .sub{margin-bottom:6px}
+  .chips{display:flex;gap:12px;margin-top:34px}
+  .chip{
+    padding:11px 20px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(18,32,26,.72);font-size:15px;color:var(--ink);
+    animation:pop .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(760ms + var(--d,0)*120ms);
+  }
+  .chip b{color:var(--accent);font-weight:600}
+
+  /* ---------- diagrama ---------- */
+  .dgm{position:relative;width:1136px;margin-top:26px}
+  .dgm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .wire{
+    fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;
+    stroke-dasharray:100;stroke-dashoffset:100;
+  }
+  .slide.active .wire{animation:draw .85s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(700ms + var(--d,0)*140ms)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .node{
+    position:absolute;display:grid;place-content:center;text-align:center;
+    border:2px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,rgba(18,32,26,.95),rgba(9,18,13,.95));
+    padding:0 14px;font-weight:600;letter-spacing:-.01em;
+    animation:rise .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(160ms + var(--d,0)*130ms);
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  .node .small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:6px;letter-spacing:0}
+  .node.on{border-color:var(--accent);box-shadow:0 0 0 1px rgba(46,224,106,.18),0 16px 50px rgba(46,224,106,.12)}
+  .node.ghost{border-color:rgba(156,178,166,.5);border-style:dashed}
+  .alabel{
+    position:absolute;font-size:13.5px;color:var(--soft);line-height:1.4;
+    animation:fadeIn .7s both;animation-delay:calc(1250ms + var(--d,0)*120ms);
+  }
+
+  /* ---------- lista ---------- */
+  ul.bullets{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  ul.bullets li{
+    position:relative;padding-left:28px;font-size:22px;line-height:1.42;color:#e6efe9;
+    animation:rise .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(240ms + var(--d,0)*110ms);
+  }
+  ul.bullets li::before{
+    content:"";position:absolute;left:2px;top:.52em;width:9px;height:9px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px rgba(46,224,106,.14);
+  }
+  ul.bullets b{color:#fff;font-weight:650}
+  ul.bullets code{
+    font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86em;
+    background:rgba(46,224,106,.12);color:#b9f5cf;padding:2px 7px;border-radius:6px;
+  }
+
+  /* ---------- colunas ---------- */
+  .cols{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;margin-top:26px;align-items:start}
+  .panel{
+    border:1px solid rgba(244,248,245,.10);border-radius:18px;
+    background:linear-gradient(180deg,rgba(18,32,26,.62),rgba(8,13,10,.5));
+    padding:24px 26px;
+    animation:rise .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(180ms + var(--d,0)*110ms);
+  }
+  .panel h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600}
+
+  /* estoque */
+  .stock-track{display:flex;gap:5px;flex-wrap:nowrap;margin-bottom:18px}
+  .cell{
+    flex:1 1 0;height:74px;border-radius:5px;background:var(--accent);
+    box-shadow:0 0 18px rgba(46,224,106,.28);
+    animation:pop .34s ease both;
+    animation-delay:calc(420ms + var(--i,0)*22ms);
+  }
+  .cell.sold{
+    background:rgba(244,248,245,.07);box-shadow:none;
+    animation:sold .5s cubic-bezier(.4,0,.2,1) both;
+    animation-delay:calc(1100ms + var(--i,0)*45ms);
+  }
+  @keyframes sold{
+    0%{background:var(--accent);transform:translateY(0)}
+    45%{background:#f4f8f5;transform:translateY(-8px)}
+    100%{background:rgba(244,248,245,.07);transform:translateY(0)}
+  }
+  .stock-legend{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+  .stock-legend b{color:var(--ink);font-weight:650}
+  .calc{display:flex;align-items:center;gap:14px;margin-top:18px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:42px;font-weight:600}
+  .panel-note{margin-top:16px;font-size:15px;color:var(--soft);line-height:1.45;border-top:1px solid rgba(244,248,245,.08);padding-top:14px}
+  .calc .op{color:var(--soft);font-size:26px}
+  .calc .out{color:var(--accent)}
+  .calc span{animation:pop .5s ease both}
+  .calc span:nth-child(1){animation-delay:.5s}
+  .calc span:nth-child(2){animation-delay:.62s}
+  .calc span:nth-child(3){animation-delay:.74s}
+  .calc span:nth-child(4){animation-delay:.86s}
+  .calc span:nth-child(5){animation-delay:.98s}
+
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .stat{
+    border:1px solid rgba(244,248,245,.10);border-radius:18px;padding:20px 22px 18px;
+    background:linear-gradient(180deg,rgba(18,32,26,.7),rgba(8,13,10,.5));
+    animation:rise .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(180ms + var(--d,0)*130ms);
+  }
+  .stat .n{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1;display:flex;align-items:baseline;gap:2px}
+  .stat .n small{font-size:20px;color:var(--soft);font-weight:500;margin-left:4px}
+  .stat .l{font-size:14px;color:var(--soft);margin-top:10px}
+  .ring-wrap{position:relative;width:60px;height:60px;flex:0 0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(244,248,245,.10);stroke-width:8}
+  .ring-fg{
+    fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;
+    stroke-dasharray:100;stroke-dashoffset:100;
+  }
+  .slide.active .ring-fg{animation:ring 1.3s .55s cubic-bezier(.3,.8,.3,1) forwards}
+  @keyframes ring{to{stroke-dashoffset:67}}
+
+  /* passos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .step{
+    border:1px solid rgba(244,248,245,.10);border-radius:16px;padding:18px 20px;
+    background:linear-gradient(180deg,rgba(18,32,26,.7),rgba(8,13,10,.45));
+    animation:rise .6s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(200ms + var(--d,0)*150ms);
+  }
+  .step .num{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--accent);
+    border:1px solid var(--line);border-radius:999px;width:26px;height:26px;
+    display:grid;place-content:center;margin-bottom:12px;
+  }
+  .step .t{font-size:21px;font-weight:650}
+  .step .d{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.4}
+
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .run{
+    border-radius:14px;padding:14px 18px;border:1px solid rgba(244,248,245,.10);
+    background:rgba(8,13,10,.55);display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font-size:15px;animation:rise .55s both;animation-delay:calc(800ms + var(--d,0)*160ms);
+  }
+  .tag{font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:rgba(46,224,106,.16);color:#8bf0ad;border:1px solid rgba(46,224,106,.4)}
+  .tag.bad{background:rgba(255,122,110,.14);color:#ffb3ab;border:1px solid rgba(255,122,110,.38)}
+
+  /* demo */
+  .code-card{
+    display:inline-flex;align-items:center;gap:18px;margin-top:8px;
+    border:1px solid var(--line);border-radius:16px;padding:14px 22px;background:rgba(18,32,26,.7);
+    animation:rise .6s both;animation-delay:.5s;
+  }
+  .code-card .k{font-size:13px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+  .code-card .v{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:34px;letter-spacing:.22em;
+    color:var(--accent);font-weight:700;
+  }
+  .close-line{
+    margin-top:26px;font-size:25px;line-height:1.45;font-weight:600;max-width:980px;
+    border-left:3px solid var(--accent);padding-left:20px;
+    animation:rise .6s both;animation-delay:1s;
+  }
+  .link-row{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap;animation:rise .6s both;animation-delay:1.15s}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    background:var(--accent);color:#06170c;font-weight:650;font-size:17px;
+    padding:13px 22px;border-radius:12px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 10px 34px rgba(46,224,106,.24);
+  }
+  .link-btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(46,224,106,.34)}
+  .fine{font-size:14px;color:var(--soft)}
+
+  /* rodapé e HUD */
+  .chrome{
+    position:absolute;left:72px;right:72px;bottom:30px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;color:rgba(156,178,166,.75);letter-spacing:.02em;pointer-events:none;
+  }
+  .chrome .dots{display:flex;gap:7px;pointer-events:auto}
+  .dot{
+    width:7px;height:7px;border-radius:50%;background:rgba(244,248,245,.22);
+    border:0;padding:0;cursor:pointer;transition:all .25s ease;
+  }
+  .dot.on{background:var(--accent);width:20px;border-radius:4px}
+
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:10;transition:width .35s cubic-bezier(.22,.9,.24,1);box-shadow:0 0 16px rgba(46,224,106,.6)}
+
+  .hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;z-index:10}
+  .hud button{
+    font:inherit;font-size:13px;color:var(--soft);background:rgba(18,32,26,.85);
+    border:1px solid rgba(244,248,245,.12);border-radius:9px;padding:8px 12px;cursor:pointer;
+    transition:all .2s ease;
+  }
+  .hud button:hover{color:var(--ink);border-color:var(--line)}
+  .hud .count{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--soft);padding:0 4px}
+
+  .notes{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(6,12,8,.97);border-top:1px solid var(--line);
+    padding:22px 26px 26px;max-height:38vh;overflow:auto;
+    transform:translateY(101%);transition:transform .35s cubic-bezier(.22,.9,.24,1);
+    backdrop-filter:blur(8px);
+  }
+  .notes.open{transform:none}
+  .notes h4{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .notes p{margin:0;font-size:16px;line-height:1.6;color:#dfeae3;max-width:1100px}
+
+  /* ================= EFEITOS ================= */
+  .stage{will-change:transform}
+
+  /* fundo do slide que respira e poeira subindo */
+  .slide.active{
+    background-image:
+      radial-gradient(780px 540px at 46% 36%,rgba(46,224,106,.13),transparent 68%),
+      radial-gradient(2px 2px at 56px 78px,rgba(46,224,106,.40),transparent),
+      radial-gradient(2px 2px at 226px 306px,rgba(244,248,245,.22),transparent),
+      radial-gradient(1.6px 1.6px at 372px 158px,rgba(46,224,106,.30),transparent);
+    background-size:auto,420px 420px,380px 380px,460px 460px;
+    background-repeat:no-repeat,repeat,repeat,repeat;
+    animation:drift 26s linear infinite;
+  }
+  @keyframes drift{
+    from{background-position:0 0,0 0,0 0,0 0}
+    to{background-position:0 0,0 -420px,0 -380px,0 -460px}
+  }
+
+  /* entrada com desfoque */
+  @keyframes rise{
+    from{opacity:0;transform:translateY(28px) scale(.972);filter:blur(7px)}
+    62%{filter:blur(0)}
+    to{opacity:1;transform:none;filter:blur(0)}
+  }
+
+  /* halo que sai dos nós principais */
+  .node.on::after{
+    content:"";position:absolute;inset:-3px;border-radius:18px;pointer-events:none;
+    border:2px solid rgba(46,224,106,.5);
+    animation:halo 3.4s 1.5s ease-out infinite;
+  }
+  @keyframes halo{
+    0%{transform:scale(1);opacity:.6}
+    70%{transform:scale(1.055);opacity:0}
+    100%{opacity:0}
+  }
+  .node{transition:border-color .25s ease, box-shadow .25s ease}
+  .node:hover{border-color:var(--accent);box-shadow:0 0 0 1px rgba(46,224,106,.25),0 18px 52px rgba(46,224,106,.18)}
+
+  /* setas com brilho */
+  .slide.active .wire{filter:drop-shadow(0 0 5px rgba(46,224,106,.45))}
+
+  /* marcadores das listas entrando com força */
+  ul.bullets li::before{
+    animation:dotPop .55s cubic-bezier(.22,.9,.24,1) both;
+    animation-delay:calc(300ms + var(--d,0)*110ms);
+  }
+  @keyframes dotPop{
+    from{transform:scale(0);opacity:0}
+    72%{transform:scale(1.45)}
+    to{transform:scale(1);opacity:1}
+  }
+
+  /* chips flutuando */
+  .chip{
+    animation-name:pop,float;
+    animation-duration:.6s,6s;
+    animation-timing-function:cubic-bezier(.22,.9,.24,1),ease-in-out;
+    animation-delay:calc(760ms + var(--d,0)*120ms),calc(1500ms + var(--d,0)*240ms);
+    animation-iteration-count:1,infinite;
+    animation-fill-mode:both,none;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .chip:hover{border-color:var(--accent);background:rgba(46,224,106,.12)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+  /* cartões com borda acesa no hover */
+  .panel,.step,.stat{transition:border-color .25s ease, box-shadow .25s ease}
+  .panel:hover,.step:hover,.stat:hover{border-color:rgba(46,224,106,.4);box-shadow:0 18px 46px rgba(0,0,0,.35)}
+
+  /* anel e contadores */
+  .ring-fg{filter:drop-shadow(0 0 6px rgba(46,224,106,.7))}
+  .calc .out{text-shadow:0 0 24px rgba(46,224,106,.55)}
+  .stat .n{text-shadow:0 0 26px rgba(46,224,106,.18)}
+
+  /* divergência piscando */
+  .tag.bad{animation:badpulse 2.2s 2s ease-in-out infinite}
+  @keyframes badpulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,122,110,.34)}
+    50%{box-shadow:0 0 0 7px rgba(255,122,110,0)}
+  }
+
+  /* barra de progresso com brilho correndo */
+  .progress{overflow:hidden;background:linear-gradient(90deg,var(--accent),#9dffc0)}
+  .progress::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
+    animation:shine 2.6s linear infinite;
+  }
+  @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  /* bolinha ativa pulsando */
+  .dot.on{animation:dotpulse 1.9s ease-in-out infinite}
+  @keyframes dotpulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(46,224,106,.45)}
+    50%{box-shadow:0 0 0 6px rgba(46,224,106,0)}
+  }
+
+  /* troca de slide */
+  .count.flip{animation:flip .34s cubic-bezier(.22,.9,.24,1)}
+  @keyframes flip{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+  .hud button:hover{background:rgba(46,224,106,.16);color:#e2f8ea}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="stage" id="stage">
+
+  <!-- 1 · CAPA -->
+  <section class="slide active" style="--bg:#07100a" data-notes="Boa noite. Eu sou o Vinicius e vou mostrar três projetos que eu construí e que funcionam juntos. Eu registro uma operação no NexusCoreERP, acompanho a saúde dos serviços no Green Signal e verifico a recuperação dos dados no Backup Restore Checker. São três painéis, um fluxo só: registrar, vigiar e provar. No fim eu faço uma demonstração curta.">
+    <div class="capa">
+      <div class="kicker a">Apresentação Senac · Vinicius Almeida</div>
+      <h1 class="a" style="--d:2;margin-top:20px">Da venda à<br>recuperação <span class="hl">dos dados</span></h1>
+      <div class="rule"></div>
+      <p class="sub a" style="--d:4">NexusCoreERP · Green Signal · Backup Restore Checker</p>
+      <div class="chips">
+        <div class="chip" style="--d:1"><b>3</b> painéis</div>
+        <div class="chip" style="--d:2"><b>1</b> fluxo</div>
+        <div class="chip" style="--d:3">demonstração ao vivo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · VISÃO GERAL -->
+  <section class="slide" style="--bg:#0a0f0c" data-notes="Aqui está o mapa. O NexusCoreERP é o sistema de operação: ele registra produtos, clientes, pedidos, estoque e faturamento. O Green Signal não mexe no ERP. Ele consulta a saúde do Nexus e do Backup Restore Checker de fora, como um cliente comum. E o verificador pega uma cópia restaurada dos dados do Nexus e produz evidência de que a recuperação funcionou. Repare nas setas: a consulta de saúde sai do Green Signal para cada serviço, e o teste de recuperação vai do verificador para a cópia. A mensagem é simples: um registra, o outro vigia, o terceiro prova.">
+    <div class="kicker a">Visão geral</div>
+    <h2 class="a" style="--d:1">Como os três projetos se conectam</h2>
+
+    <div class="dgm" style="height:392px">
+      <svg viewBox="0 0 1136 392" aria-hidden="true">
+        <path class="wire" pathLength="100" style="--d:0" d="M384 62 L 252 62 Q 232 62 232 82 L 232 244" marker-end="url(#ah)"/>
+        <path class="wire" pathLength="100" style="--d:1" d="M534 112 L 534 244" marker-end="url(#ah)"/>
+        <path class="wire" pathLength="100" style="--d:2" d="M668 296 L 796 296" marker-end="url(#ah)"/>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#2ee06a"/>
+          </marker>
+        </defs>
+      </svg>
+
+      <div class="node on" style="left:384px;top:20px;width:300px;height:88px;font-size:23px;--d:0">
+        Green Signal<span class="small">monitoramento</span>
+      </div>
+
+      <div class="node" style="left:92px;top:250px;width:280px;height:88px;font-size:23px;--d:2">
+        NexusCoreERP<span class="small">operação e regras</span>
+      </div>
+
+      <div class="node" style="left:384px;top:250px;width:280px;height:88px;font-size:19px;--d:3">
+        Backup Restore Checker<span class="small">evidência de restauração</span>
+      </div>
+
+      <div class="node ghost" style="left:800px;top:250px;width:280px;height:88px;font-size:21px;--d:4">
+        Cópia do Nexus<span class="small">restaurada e comparada</span>
+      </div>
+
+      <div class="alabel" style="left:40px;top:148px;width:170px;text-align:right;--d:0">consulta de saúde (HTTP)</div>
+      <div class="alabel" style="left:556px;top:150px;width:180px;--d:1">consulta de saúde</div>
+      <div class="alabel" style="left:664px;top:198px;width:142px;text-align:center;--d:2">teste de recuperação</div>
+    </div>
+
+    <div class="alabel" style="position:static;margin-top:16px;text-align:center;font-size:16px;--d:3">
+      <b style="color:var(--ink)">um registra</b> · <b style="color:var(--ink)">o outro vigia</b> · <b style="color:var(--ink)">o terceiro prova</b>
+    </div>
+  </section>
+
+  <!-- 3 · NEXUS -->
+  <section class="slide" style="--bg:#0a1017" data-notes="Esse é o NexusCoreERP. Ele roda a operação: produtos, clientes, pedidos, estoque e faturamento. O exemplo é o que vocês vão ver na demonstração: eu tenho 20 unidades, vendo 8 e sobram 12. O importante é o que acontece por dentro. O pedido, a baixa no estoque e a movimentação são gravados na mesma transação: se uma parte falhar, nada fica pela metade. Repare na regra de domínio: não dá para vender mais do que o saldo. Quem garante isso é o modelo de domínio, não a tela. E dá para emitir uma fatura interna por pedido.">
+    <div class="kicker a">Projeto 1 · ERP</div>
+    <h2 class="a" style="--d:1">NexusCoreERP — operação e regras de negócio</h2>
+
+    <div class="cols">
+      <div class="panel" style="--d:0">
+        <h3>Estoque em uma venda</h3>
+        <div class="stock-track" id="stock"></div>
+        <div class="stock-legend">
+          <span><b>vendeu 8</b></span>
+          <span>sobrou <b>12</b> de 20</span>
+        </div>
+        <div class="calc">
+          <span>20</span><span class="op">−</span><span>8</span><span class="op">=</span><span class="out">12</span>
+        </div>
+        <div class="panel-note">Se uma parte falhar, nada fica pela metade.</div>
+      </div>
+
+      <ul class="bullets">
+        <li style="--d:0">Pedido, baixa de estoque e movimentação: <b>uma transação só</b></li>
+        <li style="--d:1"><b>Fatura interna</b> por pedido</li>
+        <li style="--d:2"><b>DDD:</b> a regra limita a venda ao saldo</li>
+        <li style="--d:3">Conceitos do domínio: <b>Produto · Pedido · Fatura</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · GREEN SIGNAL -->
+  <section class="slide" style="--bg:#08120d" data-notes="Agora eu abro o Green Signal. Ele mostra três coisas: disponibilidade, latência e histórico. A regra é objetiva: duas falhas seguidas abrem um incidente, e a primeira resposta válida encerra esse incidente. Na demo vocês vão ver 33 por cento de disponibilidade, 90 checagens e uma média de 1361 milissegundos. Dois serviços estão fora de propósito, para mostrar o incidente aberto. Para investigar por dentro eu uso as métricas e os logs do Nexus. E cada requisição leva um identificador, o X-Request-ID, que liga um evento ao outro nos logs.">
+    <div class="kicker a">Projeto 2 · Monitor</div>
+    <h2 class="a" style="--d:1">Green Signal — saúde dos serviços</h2>
+
+    <div class="cols" style="grid-template-columns:.94fr 1.06fr;margin-top:22px">
+      <div>
+        <div class="stats">
+          <div class="stat" style="--d:0;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <div class="n"><span data-count="33">0</span><small>%</small></div>
+              <div class="l">disponibilidade</div>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42" pathLength="100"/></svg>
+            </div>
+          </div>
+          <div class="stat" style="--d:1">
+            <div class="n"><span data-count="90">0</span></div>
+            <div class="l">checagens</div>
+          </div>
+          <div class="stat" style="--d:2">
+            <div class="n"><span data-count="1361">0</span><small>ms</small></div>
+            <div class="l">latência média</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;--d:3">
+          <h3>Regra do incidente</h3>
+          <div style="font-size:19px;line-height:1.6;color:#e6efe9">
+            <b>2 falhas seguidas</b> abrem 1 incidente.<br>
+            <b>1 resposta válida</b> encerra.
+          </div>
+        </div>
+      </div>
+
+      <ul class="bullets" style="margin-top:6px">
+        <li style="--d:0"><b>Disponibilidade · latência · histórico</b> de cada serviço</li>
+        <li style="--d:1">Na demo: <b>33%</b> de disponibilidade com dois serviços fora, de propósito</li>
+        <li style="--d:2">O painel mostra o sintoma de fora; métricas e logs explicam por dentro</li>
+        <li style="--d:3"><code>X-Request-ID</code> correlaciona os eventos nos logs</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · BACKUP -->
+  <section class="slide" style="--bg:#12100a" data-notes="O Backup Restore Checker fecha o fluxo. Ele não confia no backup: ele restaura. Primeiro restaura a cópia em um ambiente isolado. Depois compara com a referência, com o esperado de um lado e o recuperado do outro. Por último registra o resultado. Na tela aparecem duas execuções: uma aprovada e outra com divergência. Ele também confere a integridade da cópia do SQLite do Nexus e a consistência de registros como pedidos, faturas e estoque. Ou seja: a evidência de restauração é o resultado de um teste de recuperação, não uma promessa.">
+    <div class="kicker a">Projeto 3 · Verificador</div>
+    <h2 class="a" style="--d:1">Backup Restore Checker — recuperação com prova</h2>
+
+    <div class="steps">
+      <div class="step" style="--d:0"><div class="num">1</div><div class="t">Restaurar</div><div class="d">em ambiente isolado</div></div>
+      <div class="step" style="--d:1"><div class="num">2</div><div class="t">Comparar</div><div class="d">com a referência</div></div>
+      <div class="step" style="--d:2"><div class="num">3</div><div class="t">Registrar</div><div class="d">o resultado</div></div>
+    </div>
+
+    <div class="cmp">
+      <div class="run" style="--d:0"><span>Esperado × recuperado · pedidos</span><span class="tag ok">aprovado</span></div>
+      <div class="run" style="--d:1"><span>Esperado × recuperado · faturas</span><span class="tag bad">divergência</span></div>
+    </div>
+
+    <ul class="bullets" style="margin-top:20px">
+      <li style="--d:0">Rótulos da comparação: <b>esperado</b> × <b>recuperado</b></li>
+      <li style="--d:1">Confere a cópia do <b>SQLite</b> do Nexus: pedidos, faturas e estoque</li>
+      <li style="--d:2">A evidência é o resultado de um teste de recuperação, não uma promessa</li>
+    </ul>
+  </section>
+
+  <!-- 6 · POR TRÁS -->
+  <section class="slide" style="--bg:#0a0f0c" data-notes="Por trás da interface existem três ideias. Primeira: DDD, com as regras de negócio no domínio, e Produto, Pedido e Fatura como conceitos do domínio. Segunda: arquitetura limpa. Os casos de uso coordenam a operação e dependem de contratos de armazenamento, então a interface, a API e o SQLite ficam nas camadas externas e podem mudar sem tocar na regra. Terceira: observabilidade, com checagens, métricas e logs, e o identificador de requisição correlacionando os eventos. E a evidência de restauração é tratada como resultado de um teste de recuperação.">
+    <div class="kicker a">Bastidores</div>
+    <h2 class="a" style="--d:1">Por trás da interface</h2>
+
+    <ul class="bullets" style="margin-top:22px">
+      <li style="--d:0"><b>DDD</b> — as regras de negócio moram no domínio</li>
+      <li style="--d:1"><b>Arquitetura limpa</b> — casos de uso com contratos de armazenamento</li>
+      <li style="--d:2"><b>Observabilidade</b> — checagens, métricas e logs</li>
+    </ul>
+
+    <div class="dgm" style="height:190px;margin-top:26px">
+      <svg viewBox="0 0 1136 190" aria-hidden="true">
+        <path class="wire" pathLength="100" style="--d:0" d="M398 62 L 440 62" marker-end="url(#ah2)"/>
+        <path class="wire" pathLength="100" style="--d:1" d="M756 62 L 798 62" marker-end="url(#ah2)"/>
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#2ee06a"/>
+          </marker>
+        </defs>
+      </svg>
+
+      <div class="node" style="left:90px;top:20px;width:308px;height:84px;font-size:19px;--d:0">
+        Interface · API · SQLite<span class="small">camada externa</span>
+      </div>
+      <div class="node on" style="left:448px;top:20px;width:308px;height:84px;font-size:21px;--d:1">
+        Casos de uso<span class="small">coordenam a operação</span>
+      </div>
+      <div class="node on" style="left:806px;top:20px;width:308px;height:84px;font-size:21px;--d:2">
+        Domínio (regras)<span class="small">Produto · Pedido · Fatura</span>
+      </div>
+    </div>
+
+    <div class="alabel" style="position:static;margin-top:14px;text-align:center;font-size:14px;--d:3">
+      cada camada de fora depende de um contrato por dentro
+    </div>
+  </section>
+
+
+  <div class="chrome">
+    <div>Apresentação Senac · NexusCoreERP · Green Signal · Backup Restore Checker</div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<div class="hud">
+  <button id="prev" title="Voltar (←)">←</button>
+  <span class="count" id="count">1 / 7</span>
+  <button id="next" title="Avançar (→)">→</button>
+  <button id="notesBtn" title="Notas de fala (N)">Notas</button>
+  <button id="fsBtn" title="Tela cheia (F)">Tela cheia</button>
+</div>
+
+<aside class="notes" id="notes"><h4>Notas de fala</h4><p id="notesText"></p></aside>
+
+<script>
+  const stage   = document.getElementById('stage');
+  const slides  = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  const progress= document.getElementById('progress');
+  const count   = document.getElementById('count');
+  const notes   = document.getElementById('notes');
+  const notesText=document.getElementById('notesText');
+  let current = 0;
+
+  /* escala do palco */
+  function fit(){
+    const padX = 48, padY = 84;
+    const s = Math.min((innerWidth - padX) / 1280, (innerHeight - padY) / 720);
+    stage.style.transform = 'scale(' + Math.max(0.15, s) + ')';
+  }
+  addEventListener('resize', fit);
+
+  /* bolinhas */
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button';
+    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = [...dotsBox.children];
+
+  /* estoque do slide 3 */
+  function buildStock(){
+    const box = document.getElementById('stock');
+    if (!box || box.dataset.built) return;
+    box.dataset.built = '1';
+    for (let i = 0; i < 20; i++){
+      const c = document.createElement('div');
+      c.className = 'cell' + (i >= 12 ? ' sold' : '');
+      c.style.setProperty('--i', i);
+      box.appendChild(c);
+    }
+  }
+
+  /* contadores */
+  function runCounters(){
+    slides[current].querySelectorAll('[data-count]').forEach(el => {
+      const target = Number(el.dataset.count);
+      el.textContent = '0';
+      const start = performance.now(), dur = 1100;
+      const step = t => {
+        const p = Math.min(1, (t - start) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === n));
+    dots.forEach((d, k) => d.classList.toggle('on', k === n));
+    current = n;
+    count.textContent = (n + 1) + ' / ' + slides.length;
+    count.classList.remove('flip');
+    void count.offsetWidth;
+    count.classList.add('flip');
+    progress.style.width = ((n + 1) / slides.length * 100) + '%';
+    notesText.textContent = slides[n].dataset.notes || '';
+    buildStock();
+    runCounters();
+    history.replaceState(null, '', '#' + (n + 1));
+  }
+
+  /* controles */
+  document.getElementById('next').onclick = () => go(current + 1);
+  document.getElementById('prev').onclick = () => go(current - 1);
+  document.getElementById('notesBtn').onclick = () => notes.classList.toggle('open');
+  document.getElementById('fsBtn').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); go(current + 1); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+    else if (e.key.toLowerCase() === 'n'){ notes.classList.toggle('open'); }
+    else if (e.key.toLowerCase() === 'f'){ document.getElementById('fsBtn').click(); }
+    else if (e.key === 'Escape'){ notes.classList.remove('open'); }
+  });
+
+  /* toque */
+  let tx = 0, ty = 0;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  fit();
+
+  const start = Number(location.hash.replace('#','')) - 1;
+  go(Number.isFinite(start) && start >= 0 ? start : 0);
+</script>
+</body>
+</html>

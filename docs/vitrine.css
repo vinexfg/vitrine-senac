@@ -28,6 +28,8 @@ h1 { font-size: clamp(36px, 7vw, 80px); line-height: 1.04; letter-spacing: -.065
 .paineis p { margin: 10px 0 24px; color: #c8d3de; line-height: 1.5; }
 .paineis strong { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .acesso { color: #c8d3de; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.acesso a { color: #7ee0a4; text-decoration: none; border-bottom: 1px solid rgba(126, 224, 164, .4); }
+.acesso a:hover { border-bottom-color: #7ee0a4; }
 kbd { border: 1px solid #405364; padding: 4px 8px; border-radius: 6px; color: #fff; font-size: 15px; }
 @media (max-width: 790px) { .paineis { grid-template-columns: 1fr; } .paineis a { min-height: 175px; } }
 @media (prefers-reduced-motion: reduce) { .paineis a { transition: none; } }
