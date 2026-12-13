@@ -773,6 +773,11 @@
 .d1-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 .d1-btn.is-busy { opacity: .7; cursor: progress; }
 
+/* O botão de retorno fica no canto esquerdo e não cobre a busca. */
+@media (min-width: 821px) {
+  .d1-page .senac-retorno { right: auto; left: 92px; bottom: 16px; }
+}
+
 /* ===== Telas menores ===== */
 @media (max-width: 1180px) {
   .d1-row-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
