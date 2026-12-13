@@ -172,7 +172,8 @@
     ultimoDesenho = caixa.dataset.points || "";
 
     const largura = Math.max(caixa.clientWidth, 280);
-    const altura = 210;
+    // A altura vem do cartão, para o gráfico caber na tela sem rolagem.
+    const altura = Math.max(140, Math.round(caixa.clientHeight) || 210);
     const esquerda = 38;
     const direita = largura - 14;
     const topo = 18;
