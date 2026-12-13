@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1520">
   <title>Vitrine de projetos · Senac</title>
-  <link rel="stylesheet" href="vitrine.css">
+  <link rel="stylesheet" href="vitrine.css?v=2">
 </head>
 <body>
   <main class="vitrine">
@@ -37,5 +37,34 @@
     <p class="acesso">Código da demonstração <kbd>1010</kbd> <span>Os painéis usam dados fictícios.</span></p>
     <p class="acesso"><a href="apresentacao.html">Abrir a apresentação (slides) <span aria-hidden="true">↗</span></a></p>
   </main>
+  <script>
+    (() => {
+      const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduzir) return;
+
+      // O cartão acompanha o mouse de leve.
+      for (const cartao of document.querySelectorAll('.paineis a')) {
+        cartao.addEventListener('pointermove', (evento) => {
+          if (evento.pointerType === 'touch') return;
+          const caixa = cartao.getBoundingClientRect();
+          const x = (evento.clientX - caixa.left) / caixa.width - .5;
+          const y = (evento.clientY - caixa.top) / caixa.height - .5;
+          cartao.style.transform =
+            `translateY(-4px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
+        });
+        cartao.addEventListener('pointerleave', () => { cartao.style.transform = ''; });
+      }
+
+      // A página sai com esmaecimento antes de abrir o projeto.
+      document.addEventListener('click', (evento) => {
+        const link = evento.target.closest('a[href]');
+        if (!link || link.target || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+        if (new URL(link.href).origin !== location.origin) return;
+        evento.preventDefault();
+        document.body.classList.add('is-saindo');
+        setTimeout(() => { location.href = link.href; }, 170);
+      });
+    })();
+  </script>
 </body>
 </html>

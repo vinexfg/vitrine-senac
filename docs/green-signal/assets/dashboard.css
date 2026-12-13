@@ -68,6 +68,20 @@
   pointer-events: none;
 }
 
+.d1-sidebar-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170px;
+  height: 170px;
+  margin: -85px 0 0 -41px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 197, 94, .42) 0%, rgba(34, 197, 94, 0) 62%);
+  opacity: .75;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .d1-sidebar-content {
   position: relative;
   z-index: 2;
@@ -480,7 +494,7 @@
 .d1-chart-axis { fill: #9aa3b2; font-size: 10px; font-weight: 600; }
 .d1-chart-line { fill: none; stroke: var(--d1-green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .d1-chart-area { fill: url(#d1-chart-fill); }
-.d1-chart-dot { fill: #ffffff; stroke: var(--d1-green); stroke-width: 2.4; }
+.d1-chart-dot { fill: #ffffff; stroke: var(--d1-green); stroke-width: 2.4; transform-box: fill-box; transform-origin: 50% 50%; }
 .d1-chart-dot.is-down { stroke: var(--d1-red); }
 .d1-chart-dot.is-slow { stroke: var(--d1-amber); }
 .d1-chart-badge {
@@ -789,7 +803,7 @@
   .d1-viewport { padding: 0; }
   .d1-shell { border-radius: 0; flex-direction: column; min-height: 100vh; }
   .d1-sidebar { width: 100%; min-width: 0; height: 64px; }
-  .d1-sidebar-bg { display: none; }
+  .d1-sidebar-bg, .d1-sidebar-glow { display: none; }
   .d1-sidebar { background: var(--d1-dark); }
   .d1-sidebar-content {
     flex-direction: row;

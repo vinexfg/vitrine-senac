@@ -4,6 +4,16 @@
   const reduzirMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let yAtual = null;
   let animacao = 0;
+  let brilho = null;
+
+  // Luz verde suave que acompanha o recorte.
+  function prepararBrilho() {
+    if (!sidebar || brilho) return;
+    brilho = document.createElement("div");
+    brilho.className = "d1-sidebar-glow";
+    brilho.setAttribute("aria-hidden", "true");
+    sidebar.append(brilho);
+  }
 
   function alturaDaBarra() {
     return Math.round(sidebar.getBoundingClientRect().height);
@@ -32,6 +42,7 @@
         `L 0,36 A 36,36 0 0,1 36,0 Z`
     );
     path.parentElement.setAttribute("viewBox", `0 0 76 ${altura}`);
+    if (brilho) brilho.style.transform = `translate3d(0, ${y}px, 0)`;
     yAtual = y;
   }
 
@@ -42,7 +53,7 @@
     const partida = performance.now();
     const duracao = 380;
     const passo = (agora) => {
-      const t = Math.min(1, (agora - partida) / duracao);
+      const t = Math.max(0, Math.min(1, (agora - partida) / duracao));
       const suave = 1 - (1 - t) ** 3;
       aplicar(inicio + (destino - inicio) * suave, altura);
       if (t < 1) animacao = requestAnimationFrame(passo);
@@ -66,6 +77,7 @@
 
   // O item ativo vem do template. Clicar num link que troca de página não
   // deve mover o recorte para um ícone que fica sem o fundo branco.
+  prepararBrilho();
   desenharRecorte(true);
   window.addEventListener("resize", () => desenharRecorte(true));
   window.addEventListener("load", () => desenharRecorte(true));
@@ -96,6 +108,28 @@
   marcarHora();
   setInterval(marcarHora, 20000);
 
+  // Os números dos cartões sobem de zero ao abrir o painel.
+  function contarNumeros() {
+    if (reduzirMovimento) return;
+    document.querySelectorAll(".d1-stat-value").forEach((alvo) => {
+      const original = alvo.textContent;
+      const total = Number(original.replace(/\D/g, ""));
+      if (!total) return;
+      const sufixo = original.replace(/[\d\s]/g, "");
+      const inicio = performance.now();
+      const duracao = 950;
+      const passo = (agora) => {
+        const t = Math.max(0, Math.min(1, (agora - inicio) / duracao));
+        const suave = 1 - (1 - t) ** 3;
+        alvo.textContent = Math.round(total * suave) + sufixo;
+        if (t < 1) requestAnimationFrame(passo);
+        else alvo.textContent = original;
+      };
+      requestAnimationFrame(passo);
+    });
+  }
+  contarNumeros();
+
   // Gráfico de latência.
   const caixa = document.getElementById("dashboard-chart");
   if (!caixa) return;
@@ -122,6 +156,7 @@
   }
 
   let ultimoDesenho = "";
+  let primeiroDesenho = true;
 
   function desenharGrafico(forcar) {
     const pontos = lerPontos();
@@ -186,6 +221,26 @@
     linha.setAttribute("class", "d1-chart-line");
     svg.append(linha);
 
+    // Na primeira carga a linha é desenhada da esquerda para a direita.
+    const animar = primeiroDesenho && !reduzirMovimento;
+    if (animar) {
+      const comprimento = linha.getTotalLength();
+      if (comprimento) {
+        const partida = performance.now();
+        const duracao = 1000;
+        linha.setAttribute("stroke-dasharray", `${comprimento}`);
+        linha.setAttribute("stroke-dashoffset", `${comprimento}`);
+        const desenhar = (agora) => {
+          const t = Math.max(0, Math.min(1, (agora - partida) / duracao));
+          const suave = 1 - (1 - t) ** 3;
+          linha.setAttribute("stroke-dashoffset", `${comprimento * (1 - suave)}`);
+          if (t < 1) requestAnimationFrame(desenhar);
+        };
+        requestAnimationFrame(desenhar);
+      }
+      area.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 320, fill: "backwards" });
+    }
+
     pontos.forEach((ponto, indice) => {
       const [x, y] = coords[indice];
       const circulo = document.createElementNS(ns, "circle");
@@ -198,6 +253,17 @@
       titulo.textContent = `${ponto.monitor} · ${ponto.label} · ${ponto.ms} ms`;
       circulo.append(titulo);
       svg.append(circulo);
+      if (animar) {
+        circulo.animate(
+          [{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }],
+          {
+            duration: 320,
+            delay: 260 + indice * Math.min(60, 620 / pontos.length),
+            easing: "ease-out",
+            fill: "backwards",
+          }
+        );
+      }
     });
 
     const marcas = [0, Math.floor((pontos.length - 1) / 2), pontos.length - 1];
@@ -220,6 +286,7 @@
     selo.style.top = `${(coords[coords.length - 1][1] / altura) * 100}%`;
 
     caixa.replaceChildren(svg, selo);
+    primeiroDesenho = false;
   }
 
   desenharGrafico();
