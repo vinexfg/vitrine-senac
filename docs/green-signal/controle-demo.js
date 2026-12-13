@@ -80,6 +80,16 @@
     }, 2600);
   }
 
+  // O atalho de uma seção fica marcado como ativo e confirma o toque.
+  function marcarSecao(atalho) {
+    const nome = atalho.getAttribute("title") || atalho.getAttribute("aria-label") || "";
+    const botoes = document.querySelectorAll(".d1-nav-btn");
+    if (botoes.length) {
+      botoes.forEach((botao) => botao.classList.toggle("is-active", botao === atalho));
+    }
+    if (nome) avisar("Seção " + nome + " aberta.");
+  }
+
   // O cartão inteiro abre os detalhes do monitor.
   function hrefDoCartao(cartao) {
     const link = cartao.querySelector(".d1-monitor-actions a.d1-btn-dark, .d1-monitor-name a");
@@ -135,6 +145,7 @@
     const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
     destino.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", url.hash);
+    marcarSecao(atalho);
   });
 
   aplicarBusca(new URL(location.href).searchParams.get("q") ?? "");
