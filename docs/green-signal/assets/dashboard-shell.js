@@ -1,15 +1,23 @@
 (() => {
   const sidebar = document.querySelector(".d1-sidebar");
   const path = document.querySelector(".d1-sidebar-bg path");
+  const reduzirMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let yAtual = null;
+  let animacao = 0;
 
-  function desenharRecorte() {
+  function alturaDaBarra() {
+    return Math.round(sidebar.getBoundingClientRect().height);
+  }
+
+  function centroDoAtivo(altura) {
     const ativo = document.querySelector(".d1-nav-btn.is-active");
-    if (!sidebar || !path || !ativo) return;
-    const altura = Math.round(sidebar.getBoundingClientRect().height);
-    if (!altura) return;
+    if (!ativo) return null;
     const caixa = sidebar.getBoundingClientRect();
     const alvo = ativo.getBoundingClientRect();
-    const y = Math.round(alvo.top - caixa.top + alvo.height / 2);
+    return Math.round(alvo.top - caixa.top + alvo.height / 2);
+  }
+
+  function aplicar(y, altura) {
     const largura = 76;
     const profundidade = 20;
     const alcance = 44;
@@ -24,16 +32,53 @@
         `L 0,36 A 36,36 0 0,1 36,0 Z`
     );
     path.parentElement.setAttribute("viewBox", `0 0 76 ${altura}`);
+    yAtual = y;
+  }
+
+  // O recorte branco desliza até o ícone escolhido.
+  function animar(destino, altura) {
+    cancelAnimationFrame(animacao);
+    const inicio = yAtual;
+    const partida = performance.now();
+    const duracao = 380;
+    const passo = (agora) => {
+      const t = Math.min(1, (agora - partida) / duracao);
+      const suave = 1 - (1 - t) ** 3;
+      aplicar(inicio + (destino - inicio) * suave, altura);
+      if (t < 1) animacao = requestAnimationFrame(passo);
+    };
+    animacao = requestAnimationFrame(passo);
+  }
+
+  function desenharRecorte(semAnimacao) {
+    if (!sidebar || !path) return;
+    const altura = alturaDaBarra();
+    if (!altura) return;
+    const destino = centroDoAtivo(altura);
+    if (destino === null) return;
+    if (semAnimacao || reduzirMovimento || yAtual === null || Math.abs(destino - yAtual) < 1) {
+      cancelAnimationFrame(animacao);
+      aplicar(destino, altura);
+      return;
+    }
+    animar(destino, altura);
   }
 
   // O item ativo vem do template. Clicar num link que troca de página não
   // deve mover o recorte para um ícone que fica sem o fundo branco.
-  desenharRecorte();
-  window.addEventListener("resize", desenharRecorte);
-  window.addEventListener("load", desenharRecorte);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenharRecorte);
+  desenharRecorte(true);
+  window.addEventListener("resize", () => desenharRecorte(true));
+  window.addEventListener("load", () => desenharRecorte(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => desenharRecorte(true));
   if (sidebar && "ResizeObserver" in window) {
-    new ResizeObserver(desenharRecorte).observe(sidebar);
+    new ResizeObserver(() => desenharRecorte(true)).observe(sidebar);
+  }
+
+  // Um atalho de seção pode trocar o item ativo sem recarregar a página.
+  const menu = document.querySelector(".d1-nav");
+  if (menu && "MutationObserver" in window) {
+    new MutationObserver(() => desenharRecorte())
+      .observe(menu, { subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 
   // Relógio e data do cabeçalho.
