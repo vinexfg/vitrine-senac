@@ -185,13 +185,13 @@ h1 { margin: 0; font-size: clamp(24px, 7vw, 28px); letter-spacing: -.035em; }
 }
 .login-intro[hidden] { display: none; }
 .login-particles { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-.intro-animated .login-particles { visibility: visible; }
-.intro-animated .intro-wordmark { visibility: hidden; }
+.intro-animated .login-particles { visibility: visible; }.intro-animated .intro-wordmark { visibility: hidden; }
 .intro-wordmark {
     margin: 0;
     font-size: clamp(42px, 12vw, 104px);
     font-weight: 850;
     letter-spacing: -.05em;
+    transition: transform .6s cubic-bezier(.33, 0, .2, 1);
 }
 .intro-skip {
     position: absolute;
@@ -207,4 +207,21 @@ h1 { margin: 0; font-size: clamp(24px, 7vw, 28px); letter-spacing: -.035em; }
 }
 .intro-skip:hover { color: #fff; border-color: #656565; }
 .intro-skip:focus-visible { outline: 2px solid #f05133; outline-offset: 3px; }
-.intro-leaving { opacity: 0; transition: opacity .24s ease; }
+.login-intro { transition: opacity .46s cubic-bezier(.33, 0, .2, 1); }
+.login-particles { transition: transform .6s cubic-bezier(.33, 0, .2, 1); }
+.intro-leaving { opacity: 0; }
+.intro-leaving .intro-wordmark { transform: scale(1.05); }
+
+.login-card.is-entering { animation: card-rise .64s cubic-bezier(.16, .84, .28, 1) both; }
+.login-card.is-entering > * { animation: content-rise .56s cubic-bezier(.16, .84, .28, 1) both; }
+.login-card.is-entering > h1 { animation-delay: .06s; }
+.login-card.is-entering > .login-hint { animation-delay: .1s; }
+.login-card.is-entering > .login-form { animation-delay: .14s; }
+@keyframes card-rise {
+    from { opacity: 0; transform: translateY(16px) scale(.982); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes content-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}

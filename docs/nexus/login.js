@@ -1,11 +1,11 @@
 (() => {
 'use strict'
 
-const sphereDuration = 560
-const scatterDuration = 540
-const formDuration = 1050
+const sphereDuration = 620
+const scatterDuration = 560
+const formDuration = 1100
 const maxStagger = 240
-const introDuration = 3450
+const introDuration = 3300
 
 const easeOut = (t) => 1 - (1 - t) ** 3
 const easeInOut = (t) => t * t * (3 - 2 * t)
@@ -76,8 +76,8 @@ function startParticleIntro(canvas, name, onEnd) {
     if (!ctx) return null
 
     const compact = canvas.clientWidth < 600
-    const count = compact ? 2400 : 5200
-    const minimumFrameMs = compact ? 31 : 15
+    const count = compact ? 2600 : 5000
+    const alphaLevels = 12
     const source = sphereShape(count)
     const target = textShape(name, count)
     if (!target) return null
@@ -102,9 +102,8 @@ function startParticleIntro(canvas, name, onEnd) {
 
     let width
     let height
-    let pixelRatio
     const resize = () => {
-        pixelRatio = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5)
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.25)
         width = canvas.clientWidth
         height = canvas.clientHeight
         canvas.width = Math.round(width * pixelRatio)
@@ -115,36 +114,39 @@ function startParticleIntro(canvas, name, onEnd) {
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
 
-    let frame = 0
+    // Os pontos são agrupados por opacidade, então cada quadro usa cerca de doze
+    // preenchimentos em vez de uma chamada de canvas por ponto. É isto que
+    // mantém a animação fluida.
+    const dots = new Float32Array(count * 3)
+    const dotX = new Float32Array(count)
+    const dotY = new Float32Array(count)
+    const dotSize = new Float32Array(count)
+    const levelOf = new Uint8Array(count)
+    const levelEdge = new Int32Array(alphaLevels)
     let start
-    let lastDraw = -Infinity
-    function draw(now) {
-        if (now - lastDraw < minimumFrameMs) {
-            frame = requestAnimationFrame(draw)
-            return
-        }
-        lastDraw = now
+    let frame = 0
+    let ended = false
+
+    function render(now) {
         start ??= now
         const elapsed = now - start
         const scatter = easeOut(clamp((elapsed - sphereDuration) / scatterDuration))
         const morphStart = elapsed - sphereDuration - scatterDuration
-        const tilt = .17 * (1 - easeOut(clamp(morphStart / formDuration)))
+        const forming = morphStart > 0
+        const form = clamp(morphStart / formDuration)
+        const tilt = .17 * (1 - easeOut(form))
         const cosTilt = Math.cos(tilt)
         const sinTilt = Math.sin(tilt)
-        const yaw = Math.min(0, (elapsed - sphereDuration) / 1000 * .62)
+        const yaw = Math.min(0, morphStart / 1000 * .62)
         const cosYaw = Math.cos(yaw)
         const sinYaw = Math.sin(yaw)
-        const radius = Math.min(width * .23, height * .27, 245)
-        const entrance = easeOut(clamp(elapsed / 300))
-        const forming = morphStart > 0
+        const breathe = forming ? 1 + .014 * Math.sin(morphStart / 700) : 1
+        const radius = Math.min(width * .23, height * .27, 245) * breathe
+        const entrance = easeOut(clamp(elapsed / 520))
         const from = forming ? burst : source
         const to = forming ? target : burst
-        ctx.globalAlpha = 1
-        ctx.globalCompositeOperation = 'source-over'
-        ctx.fillStyle = '#000'
-        ctx.fillRect(0, 0, width, height)
-        ctx.globalCompositeOperation = 'lighter'
-        ctx.fillStyle = '#fff'
+        const halfWidth = width / 2
+        const halfHeight = height / 2
 
         for (let particle = 0; particle < count; particle++) {
             const i = particle * 3
@@ -160,16 +162,65 @@ function startParticleIntro(canvas, name, onEnd) {
             const depth = sinTilt * py + cosTilt * z
             const perspective = 3.8 / Math.max(1, 3.8 - depth)
             const light = clamp((1 + depth) / 2)
-            const size = 1 + light * .7
-            ctx.globalAlpha = brightness[particle] * entrance * (.34 + .66 * light)
-            ctx.fillRect(width / 2 + x * radius * perspective, height / 2 + y * radius * perspective, size, size)
+            dotX[particle] = halfWidth + x * radius * perspective
+            dotY[particle] = halfHeight + y * radius * perspective
+            dotSize[particle] = 1 + light * .7
+            const alpha = brightness[particle] * entrance * (.34 + .66 * light)
+            levelOf[particle] = alpha >= 1 ? alphaLevels - 1 : Math.max(0, (alpha * alphaLevels) | 0)
         }
 
-        if (elapsed < introDuration) frame = requestAnimationFrame(draw)
-        else onEnd()
+        levelEdge.fill(0)
+        for (let particle = 0; particle < count; particle++) levelEdge[levelOf[particle]]++
+        let total = 0
+        for (let level = 0; level < alphaLevels; level++) {
+            total += levelEdge[level]
+            levelEdge[level] = total
+        }
+        for (let particle = count - 1; particle >= 0; particle--) {
+            const slot = (--levelEdge[levelOf[particle]]) * 3
+            dots[slot] = dotX[particle]
+            dots[slot + 1] = dotY[particle]
+            dots[slot + 2] = dotSize[particle]
+        }
+
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.fillStyle = '#000'
+        ctx.fillRect(0, 0, width, height)
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.fillStyle = '#fff'
+        for (let level = 0; level < alphaLevels; level++) {
+            const begin = levelEdge[level]
+            const end = level === alphaLevels - 1 ? count : levelEdge[level + 1]
+            if (end <= begin) continue
+            ctx.globalAlpha = (level + .5) / alphaLevels
+            ctx.beginPath()
+            for (let k = begin * 3, stop = end * 3; k < stop; k += 3) {
+                ctx.rect(dots[k], dots[k + 1], dots[k + 2], dots[k + 2])
+            }
+            ctx.fill()
+        }
+        ctx.globalAlpha = 1
+
+        return elapsed
     }
-    frame = requestAnimationFrame(draw)
+
+    function loop(now) {
+        if (render(now) < introDuration) {
+            frame = requestAnimationFrame(loop)
+        } else if (!ended) {
+            ended = true
+            onEnd()
+        }
+    }
+
+    // Este primeiro quadro sai antes de a tela aparecer, então o nome grande
+    // em texto não pisca na abertura.
+    render(performance.now())
+    frame = requestAnimationFrame(loop)
+
     return () => {
+        ended = true
         cancelAnimationFrame(frame)
         observer.disconnect()
     }
@@ -232,8 +283,10 @@ function showIntro() {
 
         if (transition) {
             card.hidden = false
+            card.inert = false
+            card.classList.add('is-entering')
             intro.classList.add('intro-leaving')
-            setTimeout(revealLogin, 240)
+            timer = setTimeout(revealLogin, 480)
         } else {
             revealLogin()
         }
@@ -242,13 +295,10 @@ function showIntro() {
     card.hidden = true
     card.inert = true
     intro.hidden = false
-    skip.addEventListener('click', () => finish(false))
-    intro.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') finish(false)
-    })
-    skip.focus({ preventScroll: true })
 
     if (prefersReducedMotion()) {
+        skip.addEventListener('click', () => finish(false))
+        skip.focus({ preventScroll: true })
         timer = setTimeout(() => finish(false), 650)
         return
     }
@@ -256,16 +306,25 @@ function showIntro() {
     try {
         stopParticles = startParticleIntro(canvas, 'NexusCore', () => finish(true))
     } catch {
+        stopParticles = undefined
+    }
+
+    if (!stopParticles) {
+        skip.addEventListener('click', () => finish(false))
+        skip.focus({ preventScroll: true })
         timer = setTimeout(() => finish(false), 650)
         return
     }
-    if (stopParticles) {
-        intro.classList.add('intro-animated')
-        timer = setTimeout(() => finish(true), 4100)
-    } else {
-        timer = setTimeout(() => finish(false), 650)
-    }
+
+    intro.classList.add('intro-animated')
+    skip.addEventListener('click', () => finish(true))
+    intro.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') finish(true)
+    })
+    skip.focus({ preventScroll: true })
+    timer = setTimeout(() => finish(true), introDuration + 400)
 }
+
 
 
 function iniciarAudio() {
