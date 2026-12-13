@@ -48,17 +48,42 @@
     aplicarBusca(busca);
   }
 
+  // Aviso fixo no rodapé: aparece mesmo com a página rolada.
+  let avisoAtual = null;
+  let avisoTimer = 0;
   function avisar(mensagem) {
-    let aviso = document.getElementById("senac-green-status");
-    if (!aviso) {
-      aviso = document.createElement("div");
-      aviso.id = "senac-green-status";
-      aviso.className = "d1-flash-item";
-      aviso.setAttribute("role", "status");
-      (document.querySelector(".d1-main") ?? document.querySelector("main")).prepend(aviso);
+    if (!avisoAtual) {
+      avisoAtual = document.createElement("div");
+      avisoAtual.id = "senac-green-status";
+      avisoAtual.className = "d1-toast";
+      avisoAtual.setAttribute("role", "status");
+      avisoAtual.setAttribute("aria-live", "polite");
+      document.body.append(avisoAtual);
     }
-    aviso.textContent = mensagem;
-    aviso.scrollIntoView({ block: "nearest" });
+    avisoAtual.textContent = mensagem;
+    avisoAtual.classList.add("is-on");
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => avisoAtual?.classList.remove("is-on"), 3200);
+  }
+
+  // Um botão de ação mostra que foi acionado, sem recarregar a página.
+  function marcarBotao(botao, texto) {
+    if (!botao || botao.dataset.rotuloOriginal) return;
+    botao.dataset.rotuloOriginal = botao.textContent.trim();
+    const rotulo = botao.querySelector("[data-check-label]");
+    if (rotulo) rotulo.textContent = texto;
+    else botao.textContent = texto;
+    setTimeout(() => {
+      if (rotulo) rotulo.textContent = botao.dataset.rotuloOriginal;
+      else botao.textContent = botao.dataset.rotuloOriginal;
+      delete botao.dataset.rotuloOriginal;
+    }, 2600);
+  }
+
+  // O cartão inteiro abre os detalhes do monitor.
+  function hrefDoCartao(cartao) {
+    const link = cartao.querySelector(".d1-monitor-actions a.d1-btn-dark, .d1-monitor-name a");
+    return link ? link.href : "";
   }
 
   document.addEventListener("submit", (evento) => {
@@ -73,16 +98,43 @@
       return;
     }
     if (formulario.matches("[data-manual-check]")) {
+      marcarBotao(formulario.querySelector("button"), "Verificando…");
       avisar("Checagem simulada de " + formulario.dataset.manualCheck + ". Consulte o histórico do monitor.");
+      return;
+    }
+    if (formulario.querySelector(".row-action-pause")) {
+      marcarBotao(formulario.querySelector(".row-action-pause"), "Pausado");
+      avisar("Monitor pausado nesta demonstração. A auto-checagem continua.");
       return;
     }
     avisar("Demonstração do Green Signal. Os monitores de exemplo permanecem disponíveis para consulta.");
   });
 
   document.addEventListener("click", (evento) => {
-    if (!evento.target.closest("[data-senac-limpar]")) return;
-    pesquisar("");
-    document.querySelector(".d1-search")?.elements.q.focus();
+    if (evento.target.closest("[data-senac-limpar]")) {
+      pesquisar("");
+      document.querySelector(".d1-search")?.elements.q.focus();
+      return;
+    }
+
+    const cartao = evento.target.closest(".d1-monitor-card");
+    if (cartao && !evento.target.closest("a, button, input, select, label, form")) {
+      const destino = hrefDoCartao(cartao);
+      if (destino) location.assign(destino);
+      return;
+    }
+
+    // Atalhos para uma seção da própria página não recarregam o painel.
+    const atalho = evento.target.closest('a[href*="#"]');
+    if (!atalho || atalho.target || evento.metaKey || evento.ctrlKey) return;
+    const url = new URL(atalho.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    const destino = document.getElementById(url.hash.slice(1));
+    if (!destino) return;
+    evento.preventDefault();
+    const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    destino.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", url.hash);
   });
 
   aplicarBusca(new URL(location.href).searchParams.get("q") ?? "");

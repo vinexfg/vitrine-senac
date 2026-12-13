@@ -41,7 +41,7 @@
 
 .d1-shell {
   width: 100%;
-  max-width: 1340px;
+  max-width: 1560px;
   display: flex;
   background: var(--d1-bg-shell);
   border-radius: 32px;
@@ -744,6 +744,34 @@
 
 .d1-empty { padding: 26px; text-align: center; color: var(--d1-muted); }
 .d1-empty a { color: var(--d1-green); font-weight: 700; }
+
+/* ===== Zoom em telas grandes: o painel ocupa mais da tela ===== */
+@media (min-width: 1200px) { html { font-size: 17px; } }
+@media (min-width: 1500px) { html { font-size: 18px; } }
+
+/* Cartão inteiro clicável e aviso de ação */
+.d1-monitor-card { cursor: pointer; }
+.d1-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  max-width: min(92vw, 520px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--d1-dark);
+  color: #ffffff;
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(8, 12, 20, .3);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.d1-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.d1-btn.is-busy { opacity: .7; cursor: progress; }
 
 /* ===== Telas menores ===== */
 @media (max-width: 1180px) {
