@@ -175,6 +175,33 @@
   padding: 20px 22px 22px;
 }
 
+/* No computador o cartão ocupa a janela e a rolagem acontece dentro dele.
+   Assim o clique num atalho não corta o topo dos cartões na borda da janela. */
+@media (min-width: 821px) {
+  html { overflow: hidden; }
+  .d1-viewport { height: 100vh; }
+  .d1-shell { max-height: 100%; }
+  .d1-main {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    padding-top: 0;
+  }
+  /* O cabeçalho fica no alto: o conteúdo passa por baixo dele ao rolar. */
+  .d1-header {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 18px 0 0;
+    background: var(--d1-bg-shell);
+  }
+  #dashboard-monitors,
+  #dashboard-incidents,
+  #dashboard-activity { scroll-margin-top: 18px; }
+}
+
 .d1-header {
   display: flex;
   align-items: flex-start;
@@ -842,6 +869,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .d1-main { scroll-behavior: auto; }
   .d1-nav-btn, .d1-logo, .d1-card-add, .d1-card, .d1-monitor-card { transition: none; }
   #dashboard.is-entering .d1-card,
   #dashboard.is-entering .d1-monitor-card { animation: none; }

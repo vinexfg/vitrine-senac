@@ -143,7 +143,18 @@
     if (!destino) return;
     evento.preventDefault();
     const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    destino.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
+    const movimento = reduzir ? "auto" : "smooth";
+    // No computador a rolagem é da área do painel, abaixo do cabeçalho fixo.
+    const area = document.querySelector(".d1-main");
+    const cabecalho = document.querySelector(".d1-header");
+    const topo = cabecalho ? cabecalho.getBoundingClientRect().height + 12 : 18;
+    if (area && area.scrollHeight > area.clientHeight + 2) {
+      const base =
+        destino.getBoundingClientRect().top - area.getBoundingClientRect().top + area.scrollTop - topo;
+      area.scrollTo({ top: Math.max(0, Math.round(base)), behavior: movimento });
+    } else {
+      destino.scrollIntoView({ behavior: movimento, block: "start" });
+    }
     history.replaceState(null, "", url.hash);
     marcarSecao(atalho);
   });
