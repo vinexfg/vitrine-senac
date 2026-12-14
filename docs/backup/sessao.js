@@ -6,14 +6,15 @@
 
   try { ok = sessionStorage.getItem(KEY) === '1'; } catch (e) { ok = false; }
 
+  if (location.protocol === 'file:' && new URL(location.href).searchParams.get('demo') === 'local') ok = true;
   if (!ok) {
-    window.location.replace(LOGIN);
+    window.location.replace(window.vitrineMotion.link(LOGIN));
     return;
   }
 
   function sair() {
     try { sessionStorage.removeItem(KEY); } catch (e) { /* modo privado */ }
-    window.location.replace(LOGIN);
+    window.location.replace(window.vitrineMotion.link(LOGIN));
   }
 
   document.addEventListener('DOMContentLoaded', function () {
