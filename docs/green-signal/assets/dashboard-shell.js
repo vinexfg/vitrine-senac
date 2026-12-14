@@ -1,7 +1,7 @@
 (() => {
   const sidebar = document.querySelector(".d1-sidebar");
   const path = document.querySelector(".d1-sidebar-bg path");
-  const reduzirMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduzirMovimento = window.vitrineMotion.reduced;
   let yAtual = null;
   let animacao = 0;
   let brilho = null;

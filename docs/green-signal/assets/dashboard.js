@@ -54,6 +54,7 @@
   }
 
   async function refresh(requested = false) {
+    if (location.protocol === 'file:') return;
     if (refreshing || (!requested && !toggle.checked) || document.hidden) return;
     refreshing = true;
     try {
