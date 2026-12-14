@@ -246,12 +246,7 @@ function paintSlots() {
 }
 
 function prefersReducedMotion() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return true
-    try {
-        return localStorage.getItem('nexus-motion') === 'reduced'
-    } catch {
-        return false
-    }
+    return window.vitrineMotion.reduced
 }
 
 function showIntro() {
@@ -310,9 +305,13 @@ function showIntro() {
     }
 
     if (!stopParticles) {
+        intro.querySelector('.intro-wordmark')?.animate?.(
+            [{ opacity: 0, transform: 'scale(.84)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 950, easing: 'ease-out' }
+        )
         skip.addEventListener('click', () => finish(false))
         skip.focus({ preventScroll: true })
-        timer = setTimeout(() => finish(false), 650)
+        timer = setTimeout(() => finish(true), 1900)
         return
     }
 
@@ -391,7 +390,7 @@ async function showSuccess() {
         } catch { /* A confirmação e a entrada permanecem disponíveis. */ }
     }
     feedback.textContent = 'Acesso liberado'
-    setTimeout(() => location.replace('./painel.html'), reducedMotion ? 650 : 900)
+    setTimeout(() => location.replace(window.vitrineMotion.link('./painel.html')), reducedMotion ? 650 : 900)
 }
 
 async function submitPin(event) {
