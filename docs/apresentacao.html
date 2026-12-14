@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+  <script src="./movimento.js?v=20261214"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Da venda à recuperação dos dados — Apresentação Senac</title>
 <style>
@@ -429,9 +430,9 @@
     .notes p{font-size:15px}
   }
 
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
-  }
+
+html[data-animacoes="reduzidas"] * {animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+
 </style>
 </head>
 <body>
