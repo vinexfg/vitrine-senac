@@ -428,14 +428,18 @@ tbody tr:last-child td { border-bottom: 0; }
 
   .action-group .btn { min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .row-action-check[aria-busy="true"] .action-icon::before,
-  .check-notification[data-state="pending"] .check-spinner { animation: none; }
-  .signal-radar, .signal-sweep { animation: none; }
-  .is-entering [data-entrance] { animation: none; }
-  .kpi-card, .btn { transition: none; }
-  .kpi-card:hover, .btn:hover:not([disabled]), .btn:active:not([disabled]) { transform: none; }
-}
+
+html[data-animacoes="reduzidas"] .row-action-check[aria-busy="true"] .action-icon::before,
+html[data-animacoes="reduzidas"] .check-notification[data-state="pending"] .check-spinner { animation: none; }
+html[data-animacoes="reduzidas"] .signal-radar,
+html[data-animacoes="reduzidas"] .signal-sweep { animation: none; }
+html[data-animacoes="reduzidas"] .is-entering [data-entrance] { animation: none; }
+html[data-animacoes="reduzidas"] .kpi-card,
+html[data-animacoes="reduzidas"] .btn { transition: none; }
+html[data-animacoes="reduzidas"] .kpi-card:hover,
+html[data-animacoes="reduzidas"] .btn:hover:not([disabled]),
+html[data-animacoes="reduzidas"] .btn:active:not([disabled]) { transform: none; }
+
 
 /* ---------- Central de Operações (Hero 3D, Gauge, Cards 3D e Atividade) ---------- */
 

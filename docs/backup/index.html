@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <script src="../movimento.js?v=20261214"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f4f7">
   <meta name="description" content="O Backup Restore Checker restaura um dump PostgreSQL em uma instância limpa e confere se os registros esperados voltaram.">
@@ -12,10 +13,10 @@
 
 
 
-  <link rel="stylesheet" href="fontes.css">
-  <link rel="stylesheet" href="dash.css?v=16">
-  <script src="sessao.js"></script>
-<link rel="stylesheet" href="../retorno.css">
+  <link rel="stylesheet" href="fontes.css?v=20261214">
+  <link rel="stylesheet" href="dash.css?v=20261214">
+  <script src="sessao.js?v=20261214"></script>
+<link rel="stylesheet" href="../retorno.css?v=20261214">
 </head>
 <body>
 <div class="d2-viewport">
@@ -588,9 +589,10 @@
 </div>
 
 <div id="toast" hidden></div>
-<script src="app.js?v=16" defer></script>
-<script src="../demo-api.js" data-panel="backup" defer></script>
-<script src="dados.js?v=4" defer></script>
-<a class="senac-retorno" href="../">Voltar à vitrine</a>
+<script src="app.js?v=20261214" defer></script>
+<script type="application/json" id="dados-locais">[{"id":"exemplo-1","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T18:30:55.906Z","finishedAt":"2026-12-12T18:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T18:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-2","scenario":"missing-record","plan":"customers","backupSource":"local","outcome":"failure","error":null,"startedAt":"2026-12-12T17:30:55.906Z","finishedAt":"2026-12-12T17:31:26.906Z","report":{"scenario":"missing-record","status":"failure","stage":"verify","reason":"Registros divergentes. Ausentes: [3|Cliente Ficticio Gama|t]. Inesperados: [].","started_at_utc":"2026-12-12T17:30:55.906Z","duration_seconds":32.7,"restore_duration_seconds":0.063,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-3","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T16:30:55.906Z","finishedAt":"2026-12-12T16:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T16:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-4","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T15:30:55.906Z","finishedAt":"2026-12-12T15:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T15:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-5","scenario":"missing-record","plan":"customers","backupSource":"local","outcome":"failure","error":null,"startedAt":"2026-12-12T14:30:55.906Z","finishedAt":"2026-12-12T14:31:26.906Z","report":{"scenario":"missing-record","status":"failure","stage":"verify","reason":"Registros divergentes. Ausentes: [3|Cliente Ficticio Gama|t]. Inesperados: [].","started_at_utc":"2026-12-12T14:30:55.906Z","duration_seconds":32.7,"restore_duration_seconds":0.063,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-6","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T13:30:55.906Z","finishedAt":"2026-12-12T13:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T13:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-7","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T12:30:55.906Z","finishedAt":"2026-12-12T12:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T12:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}},{"id":"exemplo-8","scenario":"success","plan":"customers","backupSource":"local","outcome":"success","error":null,"startedAt":"2026-12-12T11:30:55.906Z","finishedAt":"2026-12-12T11:31:26.906Z","report":{"scenario":"success","status":"success","stage":"complete","reason":null,"started_at_utc":"2026-12-12T11:30:55.906Z","duration_seconds":31.4,"restore_duration_seconds":0.081,"restore_completed":true,"expected_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"actual_records":["1|Cliente Ficticio Alfa|t","2|Cliente Ficticio Beta|f","3|Cliente Ficticio Gama|t"],"cleanup_errors":[],"prepare_duration_seconds":7.2,"verify_duration_seconds":1.6}}]</script>
+<script src="../demo-api.js?v=20261214" data-panel="backup" defer></script>
+<script src="dados.js?v=20261214" defer></script>
+<a class="senac-retorno" href="../index.html?v=20261214">Voltar à vitrine</a>
 </body>
 </html>

@@ -15,7 +15,7 @@ const hint = document.querySelector('.hint');
 const inputs = Array.from(document.querySelectorAll('.slot__input'));
 const slots = inputs.map(function (input) { return input.closest('.slot'); });
 
-const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = window.vitrineMotion.reduced;
 
 let phase = 'idle';
 let timers = [];
@@ -34,7 +34,8 @@ function ctx() {
 }
 
 function beep(freq, to, duration, volume, delay, type) {
-  const a = ctx();
+  let a;
+  try { a = ctx(); } catch { return; }
   if (!a) return;
   try {
     const t = a.currentTime + (delay || 0);
@@ -130,7 +131,9 @@ function fail() {
 /* ── Sucesso ──────────────────────────────────────────── */
 function enterPanel() {
   try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* modo privado */ }
-  window.location.replace(PAINEL);
+  const destino = new URL(window.vitrineMotion.link(PAINEL));
+  if (location.protocol === 'file:') destino.searchParams.set('demo', 'local');
+  window.location.replace(destino.href);
 }
 
 function succeed() {
@@ -217,9 +220,7 @@ inputs.forEach(function (input, i) {
 });
 
 /* ── Início ───────────────────────────────────────────── */
-try {
-  if (sessionStorage.getItem(KEY) === '1') window.location.replace(PAINEL);
-} catch (e) { /* sem sessão */ }
+
 
 window.addEventListener('pageshow', function () {
   if (phase === 'card') return;

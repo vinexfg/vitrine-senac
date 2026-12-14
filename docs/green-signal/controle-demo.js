@@ -104,7 +104,7 @@
       return;
     }
     if (formulario.matches("[data-senac-exit]")) {
-      location.assign(formulario.action);
+      location.assign(window.vitrineMotion.link(formulario.action));
       return;
     }
     if (formulario.matches("[data-manual-check]")) {
@@ -142,7 +142,7 @@
     const destino = document.getElementById(url.hash.slice(1));
     if (!destino) return;
     evento.preventDefault();
-    const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduzir = window.vitrineMotion.reduced;
     const movimento = reduzir ? "auto" : "smooth";
     // No computador a rolagem é da área do painel, abaixo do cabeçalho fixo.
     const area = document.querySelector(".d1-main");

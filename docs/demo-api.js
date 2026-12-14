@@ -10,6 +10,10 @@
   let fixturePromise
 
   function fixture() {
+    if (location.protocol === 'file:') {
+      if (!fixturePromise) fixturePromise = Promise.resolve(JSON.parse(document.getElementById('dados-locais').textContent))
+      return fixturePromise
+    }
     if (!fixturePromise) {
       fixturePromise = nativeFetch('./dados-exemplo.json').then(response => {
         if (!response.ok) throw new Error('A demonstração não foi carregada.')
@@ -125,6 +129,11 @@
   }
 
   window.fetch = async (input, options) => {
+    if (location.protocol === 'file:' && typeof input === 'string' && /^\/(api\/|health$)/.test(input)) {
+      const local = new URL(input, 'https://demo.invalid')
+      const method = options?.method ?? 'GET'
+      return panel === 'nexus' ? nexus(local, method) : backup(local, method, options?.body)
+    }
     const url = new URL(typeof input === 'string' ? input : input.url ?? input, location.href)
     if (url.origin !== location.origin || !(url.pathname.startsWith('/api/') || url.pathname === '/health')) {
       return nativeFetch(input, options)

@@ -423,11 +423,21 @@ body {
   .head__title { font-size: 18px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+
+html[data-animacoes="reduzidas"] *,
+html[data-animacoes="reduzidas"] *::before,
+html[data-animacoes="reduzidas"] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
 
 /* Campos vazios não mostram ondas nem bolhas */
 .slot:not(.has-digit) .slot__level > * {
   display: none;
+}
+
+html[data-animacoes="completas"] .scene > .card {
+  animation: senac-entrada .55s cubic-bezier(.2,.8,.2,1) backwards;
+}
+@keyframes senac-entrada {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
 }

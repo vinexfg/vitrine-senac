@@ -12,7 +12,7 @@
   const revelador = form.querySelector(".otp-reveal-path");
   const visto = form.querySelector(".otp-tick");
   const choque = form.querySelector(".otp-shock");
-  const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)");
+  const semAnimacao = window.vitrineMotion.reduced;
   let enviando = false;
 
   function juntar() {
@@ -69,7 +69,7 @@
   }
 
   function soltarConfetes() {
-    if (semAnimacao.matches) return;
+    if (semAnimacao) return;
     const cores = ["#34d399", "#6ee7b7", "#22c55e"];
     for (let i = 0; i < 40; i += 1) {
       const tamanho = 6 + (i % 3) * 4;
@@ -131,13 +131,13 @@
       caixa.blur();
     });
     status.textContent = "Código recebido. Validando…";
-    const enviarFormulario = () => location.replace("./painel.html?v=9597330");
-    if (semAnimacao.matches) {
+    const enviarFormulario = () => location.replace(window.vitrineMotion.link("./painel.html?v=9597330"));
+    if (semAnimacao) {
       setTimeout(enviarFormulario, 150);
       return;
     }
-    animarSucesso();
     setTimeout(enviarFormulario, 3300);
+    animarSucesso();
   }
 
   form.addEventListener("submit", (evento) => {
@@ -184,7 +184,7 @@
 
   if (grupo.dataset.erro) {
     digitos[0].focus();
-  } else if (!semAnimacao.matches) {
+  } else if (!semAnimacao) {
     digitos[0].focus({ preventScroll: true });
   } else {
     digitos[0].focus();

@@ -868,12 +868,16 @@
   .d1-page { --d1-chart-h: 180px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .d1-main { scroll-behavior: auto; }
-  .d1-nav-btn, .d1-logo, .d1-card-add, .d1-card, .d1-monitor-card { transition: none; }
-  #dashboard.is-entering .d1-card,
-  #dashboard.is-entering .d1-monitor-card { animation: none; }
-}
+
+html[data-animacoes="reduzidas"] .d1-main { scroll-behavior: auto; }
+html[data-animacoes="reduzidas"] .d1-nav-btn,
+html[data-animacoes="reduzidas"] .d1-logo,
+html[data-animacoes="reduzidas"] .d1-card-add,
+html[data-animacoes="reduzidas"] .d1-card,
+html[data-animacoes="reduzidas"] .d1-monitor-card { transition: none; }
+html[data-animacoes="reduzidas"] #dashboard.is-entering .d1-card,
+html[data-animacoes="reduzidas"] #dashboard.is-entering .d1-monitor-card { animation: none; }
+
 
 /* ===== Páginas internas (detalhe, formulário, configurações) ===== */
 .d1-page-head {
@@ -1159,4 +1163,12 @@
   }
   .d1-page-actions form { display: contents; }
   .d1-page-actions .d1-btn { width: 100%; }
+}
+
+html[data-animacoes="completas"] .d1-main > .d1-page-head, html[data-animacoes="completas"] .d1-main > .d1-page-head + .d1-stack {
+  animation: senac-entrada .55s cubic-bezier(.2,.8,.2,1) backwards;
+}
+@keyframes senac-entrada {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
 }

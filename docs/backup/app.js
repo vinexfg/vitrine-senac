@@ -145,12 +145,12 @@ function trocarTema(escuro) {
 }
 
 function aplicarTema(escuro, animar) {
-  if (!animar) {
+  if (!animar || window.vitrineMotion.reduced) {
     trocarTema(escuro);
     return;
   }
 
-  const reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduzido = window.vitrineMotion.reduced;
   const caixa = tema.getBoundingClientRect();
   const cx = caixa.left + caixa.width / 2;
   const cy = caixa.top + caixa.height / 2;
@@ -284,6 +284,10 @@ function animarContadores(raiz) {
     const alvo = Number(texto.replace(',', '.'));
     const sufixo = el.dataset.sufixo || '';
     const decimais = (texto.split(',')[1] || '').length;
+    if (window.vitrineMotion.reduced) {
+      el.textContent = texto + sufixo;
+      return;
+    }
     const duracao = 900;
     let inicio = 0;
 

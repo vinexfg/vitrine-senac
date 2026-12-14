@@ -2,32 +2,42 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <script src="./movimento.js?v=20261214"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1520">
   <title>Vitrine de projetos · Senac</title>
-  <link rel="stylesheet" href="vitrine.css?v=2">
+  <link rel="stylesheet" href="vitrine.css?v=20261214">
 </head>
 <body>
   <main class="vitrine">
     <header>
-      <p class="contexto">Apresentação Senac</p>
+      <div class="barra-vitrine">
+        <p class="contexto">Apresentação Senac</p>
+        <label for="modo-animacoes">Animações
+          <select id="modo-animacoes">
+            <option value="completas">Completas</option>
+            <option value="reduzidas">Reduzidas</option>
+            <option value="sistema">Seguir o sistema</option>
+          </select>
+        </label>
+      </div>
       <h1>Da operação à recuperação</h1>
       <p class="intro">Acompanhe um pedido no ERP, veja como os serviços são monitorados e confira as evidências de uma restauração.</p>
     </header>
     <ul class="paineis">
-      <li><a class="nexus" href="nexus/index.html?v=3">
+      <li><a class="nexus" href="nexus/index.html?v=20261214">
         <span>Operação</span>
         <h2>NexusCoreERP</h2>
         <p>Pedidos, estoque, clientes e faturamento.</p>
         <strong>Abrir NexusCoreERP <span aria-hidden="true">↗</span></strong>
       </a></li>
-      <li><a class="green" href="green-signal/index.html?v=9597330">
+      <li><a class="green" href="green-signal/index.html?v=20261214">
         <span>Monitoramento</span>
         <h2>Green Signal</h2>
         <p>Disponibilidade, latência e incidentes dos serviços.</p>
         <strong>Abrir Green Signal <span aria-hidden="true">↗</span></strong>
       </a></li>
-      <li><a class="backup" href="backup/login.html">
+      <li><a class="backup" href="backup/login.html?v=20261214">
         <span>Recuperação</span>
         <h2>Backup Restore Checker</h2>
         <p>Testes de restauração, divergências e evidências.</p>
@@ -35,11 +45,11 @@
       </a></li>
     </ul>
     <p class="acesso">Código da demonstração <kbd>1010</kbd> <span>Os painéis usam dados fictícios.</span></p>
-    <p class="acesso"><a href="apresentacao.html">Abrir a apresentação (slides) <span aria-hidden="true">↗</span></a></p>
+    <p class="acesso"><a href="apresentacao.html?v=20261214">Abrir a apresentação (slides) <span aria-hidden="true">↗</span></a></p>
   </main>
   <script>
     (() => {
-      const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduzir = window.vitrineMotion.reduced;
       if (reduzir) return;
 
       // O cartão acompanha o mouse de leve.
@@ -58,7 +68,7 @@
       // A página sai com esmaecimento antes de abrir o projeto.
       document.addEventListener('click', (evento) => {
         const link = evento.target.closest('a[href]');
-        if (!link || link.target || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+        if (evento.defaultPrevented || !link || link.target || evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
         if (new URL(link.href).origin !== location.origin) return;
         evento.preventDefault();
         document.body.classList.add('is-saindo');
