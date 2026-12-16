@@ -6,4 +6,16 @@
   font: 600 13px/1.4 system-ui, sans-serif;
 }
 .senac-retorno:focus-visible { outline: 3px solid #96d8eb; outline-offset: 3px; }
+.senac-voltar-nexus {
+  position: fixed; right: 14px; bottom: 58px; z-index: 60;
+  padding: 8px 13px; border: 1px solid #37805d; border-radius: 999px;
+  color: #eafff2; background: #10301f; text-decoration: none;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  font: 600 13px/1.4 system-ui, sans-serif;
+}
+.senac-voltar-nexus:hover { background: #174a2f; }
+.senac-voltar-nexus:focus-visible { outline: 3px solid #96d8eb; outline-offset: 3px; }
+@media (min-width: 821px) {
+  .d1-page .senac-voltar-nexus { right: auto; left: 92px; bottom: 58px; }
+}
 .senac-carregando { padding: clamp(24px, 8vw, 90px); font-family: system-ui, sans-serif; }
